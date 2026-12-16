@@ -7,20 +7,6 @@
 
 Clip mẫu trong repo (file `examples/mini-film/sample.mp4`) là clip test tự sinh để học quy trình hậu kỳ và QA; hộp cam di chuyển trái → giữa → phải là chuyển động có chủ đích để kiểm khung hình và mốc thời gian, không phải phim mẫu thành phẩm.
 
-## English summary
-
-**Pro Video Studio** is a Vietnamese-language, step-by-step course for making a video from start to finish the way a small film studio works: write a brief, script, storyboard and shot list, gather assets with clear usage rights, build scenes, assemble a timeline, clean up audio, time subtitles, export, and run a measurable QA pass before publishing. It is written for beginners making vertical short videos or horizontal YouTube videos, and for creators whose videos keep failing on basics such as static-looking frames, unnatural narration, double subtitle layers, or text overflowing the frame.
-
-The course has 10 lessons in [`docs/`](docs/) (01 brief → 02 script → 03 storyboard/shot list → 04 pre-production/assets → 05 building scenes with code → 06 timeline → 07 audio → 08 subtitles → 09 colour/export → 10 QA and metrics), plus exercises with pass/fail criteria in [`exercises.md`](exercises.md). The tested core needs only FFmpeg and Python 3 — no GPU and no paid services — and includes a subtitle validator ([`code/validate_srt.py`](code/validate_srt.py)) and a post-processing script ([`code/postprocess.sh`](code/postprocess.sh)).
-
-Try the built-in example in a few minutes:
-
-```bash
-bash examples/mini-film/make_test_clip.sh
-python3 code/validate_srt.py examples/mini-film/subtitles.srt
-```
-
-Honest limits: the example clip is a self-generated QA test clip (720×1280, 30 fps), not a finished film. Tools such as Blender, Three.js, HyperFrames, Remotion and Whisper are taught at workflow/principle level in the lessons and [`tools.md`](tools.md); they were not deeply run as part of this repository. Heavy AI video generators still need separate GPU/API capacity. The lessons below are in Vietnamese.
 
 Repo này dạy quy trình làm một video từ đầu tới cuối theo cách làm việc của một xưởng phim nhỏ: có brief rõ ràng, kịch bản, storyboard, shot-list, dựng cảnh, dựng timeline, xử lý tiếng, phụ đề, xuất bản và vòng kiểm tra chất lượng (QA) tự xem lại trước khi giao.
 
