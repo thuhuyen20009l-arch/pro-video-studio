@@ -1,5 +1,28 @@
 # Bài 10 — QA: tự xem frame, sửa lỗi, học từ số liệu thật
 
+## Mục tiêu
+
+Tự xem lại frame đầu/giữa/cuối, sửa lỗi ở gốc, và học từ số liệu thật sau khi đăng thay vì cảm tính.
+
+## Đầu ra đo được
+
+- Checklist QA điền đủ, không còn mục trống, kèm bằng chứng (ffprobe, frame, validator, loudness).
+
+## Công cụ
+
+- `templates/qa-checklist.md` trong repo.
+- FFmpeg để trích frame; `ffprobe` và validator ở các bài 07–09.
+
+## Tiêu chí đạt
+
+- Mọi lỗi phát hiện đều đã sửa và xem lại; video chỉ gọi là xong khi đủ bằng chứng như mục dưới.
+
+## Lỗi thường gặp
+
+- Bỏ qua QA vì lệnh chạy không báo lỗi (lệnh không lỗi không có nghĩa hình đúng).
+- Vá tạm bằng cách che lỗi thay vì sửa ở gốc.
+- Sửa nhiều biến số cùng lúc sau khi đăng nên không biết cái nào có tác dụng.
+
 ## QA là khâu bắt buộc, không phải bước cuối cho có
 
 Phần lớn lỗi nhìn thấy được của video (chữ tràn, vật chắn chủ thể, phụ đề chồng lớp, cảnh đứng yên) chỉ lộ ra khi xem lại frame. QA tốt tốn vài phút; bỏ QA tốn một bản làm lại.
@@ -35,3 +58,11 @@ Video đạt khi có đủ bằng chứng: file xuất đúng thông số đo b�
 ## Bài tập cuối bài
 
 Chạy trọn vòng QA cho video của bạn và điền checklist có bằng chứng kèm theo. Đạt khi không còn mục nào trống và mọi lỗi phát hiện đều đã sửa và xem lại.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 09 — Màu sắc và xuất bản: fps, độ phân giải, codec](09-mau-va-xuat-ban.md)
+- Bài tiếp theo: xem [bằng chứng ví dụ mini-film](../examples/mini-film/EVIDENCE.md) và mục lục ở [README](../README.md) để chạy trọn vòng một lần nữa.
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

@@ -1,6 +1,7 @@
 # Tự dựng video như một xưởng phim chuyên nghiệp
 
 [![10 bài học](https://img.shields.io/badge/10_bài_học-FFmpeg_%2B_Python-2563eb)](docs/01-brief-va-mau-tham-khao.md) [![Không cần GPU](https://img.shields.io/badge/GPU-không_cần-16a34a)](#cần-gì-để-bắt-đầu) [![License MIT](https://img.shields.io/github/license/thuhuyen20009l-arch/pro-video-studio)](#giấy-phép)
+[![CI](https://github.com/thuhuyen20009l-arch/pro-video-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thuhuyen20009l-arch/pro-video-studio/actions/workflows/ci.yml)
 
 ![Ảnh bìa repo: ba khung hình clip mẫu dọc theo thời gian](assets/cover.jpg)
 
@@ -25,6 +26,15 @@ Repo này dạy quy trình làm một video từ đầu tới cuối theo cách 
 
 Mọi bài học đều đi kèm tiêu chí "đạt hay chưa đạt" đo được. Repo không hứa biến người mới thành đạo diễn lớn sau một buổi, và không hứa mọi công cụ AI đều chạy trên máy yếu. Phần lõi dùng FFmpeg và Python nhẹ, không cần GPU.
 
+## Học xong bạn làm được gì?
+
+- Tự viết brief, kịch bản, storyboard và shot-list cho một video thật — không bắt đầu dựng khi chưa chốt yêu cầu.
+- Dựng cảnh có chuyển động thật, ghép timeline liền mạch, và biết vì sao một cảnh bị coi là "đạt" hay "chưa đạt" bằng tiêu chí đo được.
+- Chuẩn hoá âm lượng về mức đo được (repo dùng đích −14 LUFS cho video ngắn), làm phụ đề đúng mốc qua validator tự động, và xuất file đúng thông số kiểm bằng `ffprobe`.
+- Tự chạy vòng QA ba frame (đầu/giữa/cuối) trước khi đăng, và đọc số liệu sau đăng để sửa đúng một biến số cho video kế tiếp.
+
+**Thời gian học phần lõi:** đọc 10 bài khoảng 1–2 giờ (tổng các bài khoảng 4.200 từ, chưa tính thời gian làm bài tập); làm bài tập và chạy ví dụ thật tính thêm vài buổi ngắn. Đây là ước lượng theo dung lượng bài — tốc độ thật tuỳ mỗi người. Máy tối thiểu chỉ cần FFmpeg và Python 3, không cần GPU (xem mục "Cần gì để bắt đầu?" ở dưới).
+
 ## Ai học được?
 
 - Người mới muốn làm video ngắn dọc cho mạng xã hội hoặc video ngang cho YouTube.
@@ -45,18 +55,35 @@ Các công cụ tùy chọn như Blender, Three.js, HyperFrames, Remotion hay Wh
 
 | Bài | Chủ đề | Học xong làm được gì |
 |---|---|---|
-| 01 | Brief và mẫu tham khảo | Viết được yêu cầu gọn trong một trang, phân tích mẫu hợp pháp mà không sao chép |
-| 02 | Kịch bản | Viết lời đọc theo nhịp nói tự nhiên, ước lượng thời lượng |
-| 03 | Storyboard và shot-list | Vẽ được từng cảnh, biết cảnh nào quay/dựng ra sao |
-| 04 | Tiền kỳ: tài sản và quyền dùng | Gom đủ hình, tiếng, nhạc, font và biết quyền dùng của từng thứ |
-| 05 | Dựng cảnh bằng code | Đặt camera, ánh sáng, chuyển động có nhịp chuẩn bị–tới đích, khung hình không bị chắn |
-| 06 | Dựng timeline | Xếp cảnh, chữ và tiếng thành một dòng thời gian có thứ tự |
-| 07 | Âm thanh | Giọng đọc tự nhiên, nhạc nền không át tiếng, loudness đo được, không clipping |
-| 08 | Phụ đề | Phụ đề đúng mốc thời gian, một lớp duy nhất, đối chiếu với kịch bản |
-| 09 | Màu và xuất bản | Chọn đúng fps, độ phân giải dọc/ngang, codec; kiểm bằng ffprobe |
-| 10 | QA và học từ số liệu | Tự xem frame đầu/giữa/cuối, sửa lỗi, rút kinh nghiệm từ lượt đăng trước |
+| [01](docs/01-brief-va-mau-tham-khao.md) | Brief và mẫu tham khảo | Viết được yêu cầu gọn trong một trang, phân tích mẫu hợp pháp mà không sao chép |
+| [02](docs/02-kich-ban.md) | Kịch bản | Viết lời đọc theo nhịp nói tự nhiên, ước lượng thời lượng |
+| [03](docs/03-storyboard-shot-list.md) | Storyboard và shot-list | Vẽ được từng cảnh, biết cảnh nào quay/dựng ra sao |
+| [04](docs/04-tien-ky-tai-san-va-quyen.md) | Tiền kỳ: tài sản và quyền dùng | Gom đủ hình, tiếng, nhạc, font và biết quyền dùng của từng thứ |
+| [05](docs/05-dung-canh-bang-code.md) | Dựng cảnh bằng code | Đặt camera, ánh sáng, chuyển động có nhịp chuẩn bị–tới đích, khung hình không bị chắn |
+| [06](docs/06-dung-timeline.md) | Dựng timeline | Xếp cảnh, chữ và tiếng thành một dòng thời gian có thứ tự |
+| [07](docs/07-am-thanh.md) | Âm thanh | Giọng đọc tự nhiên, nhạc nền không át tiếng, loudness đo được, không clipping |
+| [08](docs/08-phu-de.md) | Phụ đề | Phụ đề đúng mốc thời gian, một lớp duy nhất, đối chiếu với kịch bản |
+| [09](docs/09-mau-va-xuat-ban.md) | Màu và xuất bản | Chọn đúng fps, độ phân giải dọc/ngang, codec; kiểm bằng ffprobe |
+| [10](docs/10-qa-va-hoc-tu-so-lieu.md) | QA và học từ số liệu | Tự xem frame đầu/giữa/cuối, sửa lỗi, rút kinh nghiệm từ lượt đăng trước |
 
 Đọc bài theo thứ tự 01 → 10. Mỗi bài ở thư mục `docs/`. Bài tập kèm tiêu chí đạt nằm ở `exercises.md`.
+
+Quy trình tổng thể của repo (mỗi mũi tên là một khâu phải có đầu ra trước khi sang khâu sau):
+
+```mermaid
+flowchart LR
+    A["01 Brief"] --> B["02 Kịch bản"]
+    B --> C["03 Storyboard + shot-list"]
+    C --> D["04 Tiền kỳ: tài sản + quyền dùng"]
+    D --> E["05 Dựng cảnh bằng code"]
+    E --> F["06 Timeline"]
+    F --> G["07 Âm thanh: loudnorm"]
+    G --> H["08 Phụ đề: một lớp, đúng mốc"]
+    H --> I["09 Xuất bản + ffprobe"]
+    I --> J["10 QA ba frame"]
+    J -->|"đạt"| K["Đăng video"]
+    J -->|"chưa đạt"| E
+```
 
 ## Chạy ví dụ đầu tiên trong vài phút
 
@@ -114,6 +141,10 @@ exercises.md   bài tập từng chặng kèm tiêu chí đạt
 tools.md       ma trận công cụ theo khâu, máy yếu hay cần GPU/API
 LICENSE        giấy phép MIT cho toàn bộ repo
 assets/          ảnh bìa dùng ở đầu README và khi chia sẻ repo
+scripts/         run_tests.sh — một lệnh chạy toàn bộ kiểm tra nhẹ
+.github/         CI, mẫu issue và mẫu pull request
+CONTRIBUTING.md  cách đóng góp và chạy kiểm tra
+CHANGELOG.md     lịch sử thay đổi theo bản phát hành
 ```
 
 ## Chia sẻ repo này
@@ -127,5 +158,7 @@ Một câu giới thiệu copy được:
 Hãy chia sẻ ở nơi được phép giới thiệu repo học tập và chỉ chia sẻ khi bạn thật sự thấy repo hữu ích; đừng đăng lặp nhiều nơi cùng một nội dung. Người học có kết quả thật từ bài tập mới là cách repo lan truyền bền nhất.
 
 ## Giấy phép
+
+Bằng chứng đã kiểm chứng của ví dụ đầu tiên nằm ở [`examples/mini-film/EVIDENCE.md`](examples/mini-film/EVIDENCE.md). Muốn đóng góp hoặc báo lỗi, xem [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 MIT — xem file `LICENSE`. Nội dung bài viết trong repo là chữ viết gốc phục vụ mục đích giảng dạy; các đường dẫn tới tài liệu chính thức của công cụ chỉ để học viên tra cứu thêm.

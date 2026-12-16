@@ -1,5 +1,28 @@
 # Bài 05 — Dựng cảnh và quay/giả lập bằng code
 
+## Mục tiêu
+
+Đặt camera, ánh sáng và chuyển động có nhịp chuẩn bị–tới đích, giữ khung hình không bị chắn và chữ nằm trong vùng an toàn.
+
+## Đầu ra đo được
+
+- Clip từng cảnh có chuyển động thật, xem được bằng frame trích ra.
+
+## Công cụ
+
+- FFmpeg `lavfi` cho ví dụ tự sinh; editor timeline nếu dựng thủ công.
+- Blender, Three.js được nhắc ở mức nguyên tắc trong `tools.md` — đọc ma trận công cụ trước khi chọn.
+
+## Tiêu chí đạt
+
+- Xem frame từng cảnh: chuyển động có đầu và đích rõ, chủ thể không bị vật chắn, chữ không tràn vùng an toàn.
+
+## Lỗi thường gặp
+
+- Cảnh đứng yên như ảnh tĩnh vì thiếu chuyển động có chủ đích.
+- Vật trang trí chắn chủ thể hoặc chắn chữ.
+- Chữ đặt sát mép khung, bị cắt khi xuất hoặc đổi nền tảng.
+
 ## Nguyên tắc chung của một cảnh đạt
 
 Một cảnh "ra chất phim" không cần nhiều hiệu ứng. Nó cần bốn thứ đúng: chủ thể rõ, camera có chủ đích, chuyển động có nhịp, ánh sáng đủ đọc được hình.
@@ -35,3 +58,11 @@ Chữ tiêu đề và phụ đề để trong vùng giữa khung, tránh sát m�
 ## Bài tập cuối bài
 
 Dựng một cảnh/cảnh test 5–10 giây bằng code hoặc phần mềm của bạn: có chuyển động theo nhịp chuẩn bị–tới đích, camera không để vật chắn tâm điểm. Trích 3 frame đầu/giữa/cuối và tự xem. Đạt khi ba frame khác nhau rõ, tâm điểm luôn nhìn thấy, chữ không tràn.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 04 — Tiền kỳ: tài sản và quyền dùng](04-tien-ky-tai-san-va-quyen.md)
+- Bài tiếp theo: [Bài 06 — Dựng trên timeline](06-dung-timeline.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

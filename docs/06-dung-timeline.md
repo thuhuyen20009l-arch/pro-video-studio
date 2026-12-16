@@ -1,5 +1,21 @@
 # Bài 06 — Dựng trên timeline
 
+## Mục tiêu
+
+Xếp cảnh, chữ và tiếng thành một dòng thời gian đúng thứ tự để video liền mạch từ đầu đến cuối.
+
+## Đầu ra đo được
+
+- Timeline chạy trọn mạch video: hình, tiếng và chữ khớp nhau.
+
+## Công cụ
+
+- Editor thường hoặc timeline dạng code (FFmpeg), tuỳ quy trình bạn chọn ở bài 05.
+
+## Tiêu chí đạt
+
+- Xem liền một mạch từ đầu đến cuối không hụt, không chồng lớp ngoài ý muốn.
+
 ## Timeline là nơi các cảnh gặp nhau
 
 Sau khi cảnh đã ổn, xếp các cảnh theo thứ tự kịch bản trên timeline. Dù dựng bằng phần mềm kéo-thả thông thường hay bằng code (HyperFrames, Remotion và các công cụ tương đương), nguyên tắc vẫn giống nhau.
@@ -17,7 +33,7 @@ Sau khi cảnh đã ổn, xếp các cảnh theo thứ tự kịch bản trên t
 - **Editor thường:** kéo cảnh lên timeline, cắt, nối xuôi là chạy được. Mọi quy tắc trong repo (brief, kịch bản, storyboard, QA theo frame) áp dụng nguyên vẹn.
 - **Dựng bằng code:** mỗi cảnh là một khối có thời lượng, vị trí, chuyển động khai báo rõ ràng. Lợi thế là sửa một số là đổi được cả video, và kiểm tra lại bằng cách chạy lại. Nhược điểm là cần học cấu trúc công cụ; repo chỉ dùng ví dụ FFmpeg tự chạy được làm chuẩn, còn HyperFrames/Remotion chỉ nêu nguyên tắc.
 
-## Lỗi timeline hay gặp
+## Lỗi thường gặp
 
 - Cảnh đứng yên lặp lại dài mà không có lý do.
 - Đổi cảnh giữa câu nói, làm câu bị cụt.
@@ -27,3 +43,11 @@ Sau khi cảnh đã ổn, xếp các cảnh theo thứ tự kịch bản trên t
 ## Bài tập cuối bài
 
 Dựng timeline cho video của bạn theo shot-list. Đạt khi: tổng thời lượng khớp brief, không câu nói nào bị cắt giữa chừng, chỉ có một lớp phụ đề duy nhất ở bản xuất.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 05 — Dựng cảnh và quay/giả lập bằng code](05-dung-canh-bang-code.md)
+- Bài tiếp theo: [Bài 07 — Âm thanh: giọng tự nhiên, nhạc nền, chuẩn hóa âm lượng](07-am-thanh.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

@@ -1,5 +1,28 @@
 # Bài 03 — Storyboard và shot-list
 
+## Mục tiêu
+
+Vẽ được từng cảnh và lập shot-list đủ rõ để biết cảnh nào dựng ra sao, theo thứ tự nào.
+
+## Đầu ra đo được
+
+- Storyboard gọn cho mọi cảnh quan trọng.
+- Shot-list điền đủ từng cảnh của video.
+
+## Công cụ
+
+- `templates/shot-list.csv` trong repo.
+- Giấy hoặc công cụ vẽ storyboard đơn giản.
+
+## Tiêu chí đạt
+
+- Người khác nhìn shot-list là dựng được đúng thứ tự cảnh mà không cần hỏi lại bạn.
+
+## Lỗi thường gặp
+
+- Storyboard vẽ đẹp nhưng thiếu shot-list nên lúc dựng vẫn phải đoán.
+- Một cảnh dài không chia nhỏ thành các shot quay/dựng được.
+
 ## Storyboard là gì?
 
 Storyboard là bản vẽ (hoặc mô tả khung hình) của từng cảnh theo thứ tự thời gian. Shot-list là bảng liệt kê từng cảnh: cảnh đó quay/dựng bằng gì, máy ở đâu, chủ thể làm gì, dài bao lâu, dùng tài sản nào.
@@ -26,3 +49,11 @@ Quy tắc đo được:
 ## Bài tập cuối bài
 
 Làm storyboard và shot-list cho video ở bài 02. Đưa cho một người khác đọc bảng và hỏi: "Bạn có dựng lại được video này không?" Nếu họ còn phải hỏi thêm nhiều câu, bảng chưa đạt — bổ sung tới khi không cần hỏi.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 02 — Kịch bản](02-kich-ban.md)
+- Bài tiếp theo: [Bài 04 — Tiền kỳ: tài sản và quyền dùng](04-tien-ky-tai-san-va-quyen.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

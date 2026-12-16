@@ -54,6 +54,35 @@ So thu tu bi nhay.
 """
 
 
+MINUTES_OVER_59 = """1
+00:60:00,000 --> 00:60:02,000
+Phut vuot qua 59.
+
+2
+00:61:00,000 --> 00:61:02,000
+Sai ca hai khoi.
+"""
+
+HOURS_THREE_DIGITS = """1
+100:00:00,000 --> 100:00:02,000
+Gio ba chu so, dinh dang SRT dung hai chu so.
+"""
+
+MISSING_ARROW = """1
+00:00:00,000 -> 00:00:02,000
+Thieu mui ten dung chuan.
+
+2
+00:00:02,500 --> 00:00:04,000
+Khoi nay dung.
+"""
+
+EQUAL_START_END = """1
+00:00:01,000 --> 00:00:01,000
+Ket thuc trung voi bat dau.
+"""
+
+
 class ValidateLogicTests(unittest.TestCase):
     def test_good_passes(self):
         errors, warnings, cues = validate_srt.validate_text(GOOD)
@@ -75,6 +104,22 @@ class ValidateLogicTests(unittest.TestCase):
 
     def test_bad_index_fails(self):
         errors, _, _ = validate_srt.validate_text(BAD_INDEX)
+        self.assertTrue(errors, errors)
+
+    def test_minutes_over_59_fails(self):
+        errors, _, _ = validate_srt.validate_text(MINUTES_OVER_59)
+        self.assertTrue(errors, errors)
+
+    def test_three_digit_hours_fails(self):
+        errors, _, _ = validate_srt.validate_text(HOURS_THREE_DIGITS)
+        self.assertTrue(errors, errors)
+
+    def test_missing_arrow_fails(self):
+        errors, _, _ = validate_srt.validate_text(MISSING_ARROW)
+        self.assertTrue(errors, errors)
+
+    def test_end_equals_start_fails(self):
+        errors, _, _ = validate_srt.validate_text(EQUAL_START_END)
         self.assertTrue(errors, errors)
 
 

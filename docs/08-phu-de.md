@@ -1,5 +1,29 @@
 # Bài 08 — Phụ đề: từ máy nhận diện tới một lớp duy nhất
 
+## Mục tiêu
+
+Làm phụ đề đúng mốc thời gian, chỉ một lớp duy nhất, và đối chiếu được với kịch bản.
+
+## Đầu ra đo được
+
+- File phụ đề SRT qua được validator của repo.
+- Bản video xuất chỉ có một lớp phụ đề duy nhất.
+
+## Công cụ
+
+- `python3 code/validate_srt.py <file.srt>` trong repo.
+- File mẫu `examples/mini-film/subtitles.srt` để đối chiếu.
+
+## Tiêu chí đạt
+
+- Validator trả mã thoát 0; xem video thấy phụ đề hiện đúng lúc tiếng vang, không chồng hai lớp.
+
+## Lỗi thường gặp
+
+- Phụ đề bị ghép hai lần nên chữ chồng chữ.
+- Mốc thời gian lệch so với kịch bản vì không đối chiếu.
+- Dòng quá dài hoặc khối quá lâu khiến người xem không đọc kịp.
+
 ## Phụ đề tốt giúp video đi xa hơn
 
 Nhiều người xem tắt tiếng. Phụ đề đúng mốc, đúng chữ giúp người xem theo dõi mà không cần tiếng.
@@ -32,3 +56,11 @@ Quy tắc: chọn **một** cách duy nhất — cháy vào hình **hoặc** lu�
 ## Bài tập cuối bài
 
 Tạo phụ đề cho video của bạn từ nhận diện tự động, đối chiếu và sửa theo kịch bản, chạy validator tới khi thoát mã 0, mux vào video thử. Đạt khi: validator đạt, nghe một câu bất kỳ thì chữ hiện đúng lúc câu đó vang lên, và chỉ có một lớp chữ trong mọi frame.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 07 — Âm thanh: giọng tự nhiên, nhạc nền, chuẩn hóa âm lượng](07-am-thanh.md)
+- Bài tiếp theo: [Bài 09 — Màu sắc và xuất bản: fps, độ phân giải, codec](09-mau-va-xuat-ban.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

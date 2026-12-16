@@ -1,5 +1,28 @@
 # Bài 04 — Tiền kỳ: tài sản và quyền dùng
 
+## Mục tiêu
+
+Gom đủ hình, tiếng, nhạc và font trước khi dựng, và biết quyền dùng của từng thứ.
+
+## Đầu ra đo được
+
+- Thư mục dự án đủ bốn nhóm tài sản cần dùng.
+- Mỗi tài sản ghi rõ nguồn và quyền dùng.
+
+## Công cụ
+
+- `bash code/new_project.sh <ten-du-an>` để tạo khung thư mục chuẩn.
+- Danh sách tài sản ở mục dưới.
+
+## Tiêu chí đạt
+
+- Vào khâu dựng không bị thiếu file giữa chừng; mọi tài sản đều có nguồn và quyền dùng rõ ràng.
+
+## Lỗi thường gặp
+
+- Dựng rồi mới đi tìm nhạc, font hay tiếng nên bị chờ nhau.
+- Dùng tài sản không rõ quyền vì thấy sẵn trên mạng.
+
 ## Tiền kỳ là khâu chuẩn bị trước khi dựng
 
 Trước khi mở phần mềm dựng, gom đủ mọi thứ video cần và chốt quyền dùng của từng thứ. Thiếu bước này, video hay bị dừng giữa chừng vì thiếu tiếng, sai font, hoặc phải thay nhạc ở phút cuối.
@@ -26,3 +49,11 @@ Dùng `code/new_project.sh ten-du-an` để tạo khung thư mục chuẩn (brie
 ## Bài tập cuối bài
 
 Tạo một dự án bằng script, gom đủ tài sản cho video của bạn và ghi nguồn/quyền từng mục vào shot-list. Đạt khi không còn mục nào ghi "chưa rõ nguồn".
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 03 — Storyboard và shot-list](03-storyboard-shot-list.md)
+- Bài tiếp theo: [Bài 05 — Dựng cảnh và quay/giả lập bằng code](05-dung-canh-bang-code.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

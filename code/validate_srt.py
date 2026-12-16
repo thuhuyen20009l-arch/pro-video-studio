@@ -91,6 +91,11 @@ def validate_text(content: str):
             errors.append(f"Dòng {start_line_no + 1}: định dạng thời gian sai: {lines[1]!r}")
             continue
 
+        # Phút/giây phải trong khoảng 00-59; regex hai chữ số vẫn nhận 60-99.
+        if int(m.group(2)) > 59 or int(m.group(3)) > 59 or int(m.group(6)) > 59 or int(m.group(7)) > 59:
+            errors.append(f"Dòng {start_line_no + 1}: phút/giây vượt quá 59: {lines[1]!r}")
+            continue
+
         start_ms = to_ms(*m.group(1, 2, 3, 4))
         end_ms = to_ms(*m.group(5, 6, 7, 8))
 

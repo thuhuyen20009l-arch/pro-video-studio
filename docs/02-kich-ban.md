@@ -1,5 +1,22 @@
 # Bài 02 — Kịch bản
 
+## Mục tiêu
+
+Viết lời đọc theo nhịp nói tự nhiên và ước lượng được thời lượng trước khi ghi tiếng hay dựng hình.
+
+## Đầu ra đo được
+
+- Kịch bản viết theo mẫu ở mục dưới, khớp với thời lượng mục tiêu trong brief.
+
+## Công cụ
+
+- `templates/script.md` trong repo.
+- Đồng hồ bấm giờ để đọc thử.
+
+## Tiêu chí đạt
+
+- Đọc to trọn kịch bản đúng thời lượng mục tiêu của brief, không phải tăng tốc gượng ép.
+
 ## Kịch bản là gì?
 
 Kịch bản là lời sẽ đọc và mạch sự việc sẽ diễn ra trong video, viết trước khi dựng. Một kịch bản tốt đọc thành tiếng nghe tự nhiên, chia được thành từng cảnh, và ước lượng đúng thời lượng.
@@ -29,3 +46,11 @@ Dùng `templates/script.md`:
 ## Bài tập cuối bài
 
 Viết kịch bản cho video ở bài 01, đọc thành tiếng bấm giờ hai lần. Đạt khi thời gian đọc thật nằm trong vùng mục tiêu và nghe trọn một mạch không bị hụt hơi hay vấp ở câu khó đọc.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 01 — Brief và mẫu tham khảo](01-brief-va-mau-tham-khao.md)
+- Bài tiếp theo: [Bài 03 — Storyboard và shot-list](03-storyboard-shot-list.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

@@ -1,5 +1,28 @@
 # Bài 09 — Màu sắc và xuất bản: fps, độ phân giải, codec
 
+## Mục tiêu
+
+Chốt đúng fps, độ phân giải và codec theo brief, rồi kiểm chứng file xuất bằng ffprobe thay vì tin vào tên file.
+
+## Đầu ra đo được
+
+- File xuất đúng thông số của brief kèm báo cáo ffprobe.
+
+## Công cụ
+
+- FFmpeg để xuất; `ffprobe` để kiểm chứng.
+- `code/postprocess.sh` cho vòng chuẩn hoá và ghép phụ đề.
+
+## Tiêu chí đạt
+
+- Số đo ffprobe khớp brief: khổ dọc/ngang, fps, codec và thời lượng.
+
+## Lỗi thường gặp
+
+- Xuất sai khổ dọc/ngang so với brief.
+- Tin rằng file đúng vì đặt tên đúng mà không chạy ffprobe.
+- Thêm lớp hiệu ứng/màu làm quá tay khiến hình vỡ hoặc lệch nhịp.
+
 ## Chốt thông số xuất trước khi dựng
 
 Thông số xuất nên nằm trong brief ngay từ đầu (xem bài 01). Xuất sai thông số tốn công làm lại, nhất là khi nền tảng yêu cầu tỉ lệ khung hình cố định.
@@ -40,3 +63,11 @@ ffprobe -hide_banner -i ten-file.mp4
 ## Bài tập cuối bài
 
 Xuất video của bạn đúng thông số trong brief, chạy ffprobe và chép kết quả vào QA. Đạt khi mọi thông số đo được khớp brief; nếu lệch, sửa bước xuất và đo lại, không sửa số trong báo cáo.
+
+---
+
+## Bài tiếp theo
+
+- Bài trước: [Bài 08 — Phụ đề: từ máy nhận diện tới một lớp duy nhất](08-phu-de.md)
+- Bài tiếp theo: [Bài 10 — QA: tự xem frame, sửa lỗi, học từ số liệu thật](10-qa-va-hoc-tu-so-lieu.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)

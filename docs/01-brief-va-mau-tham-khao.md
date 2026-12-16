@@ -1,5 +1,29 @@
 # Bài 01 — Brief và mẫu tham khảo
 
+## Mục tiêu
+
+Chốt yêu cầu gọn trong một trang trước khi dựng bất cứ thứ gì: làm cho ai xem, mục đích, định dạng, thời lượng và bằng chứng để biết đã đạt.
+
+## Đầu ra đo được
+
+- `templates/brief.md` điền trọn cho một video thật.
+- Một mẫu tham khảo được phân tích bằng số liệu (nhịp, độ dài cảnh, cách đặt chữ).
+
+## Công cụ
+
+- `templates/brief.md` trong repo.
+- Một mẫu tham khảo hợp pháp để học cấu trúc — xem cách phân tích ở mục dưới.
+
+## Tiêu chí đạt
+
+- Người khác đọc brief là biết phải làm video nào, cho ai, dài bao nhiêu và kiểm chứng bằng gì.
+
+## Lỗi thường gặp
+
+- Chưa chốt định dạng và thời lượng đã bắt đầu dựng.
+- Sao chép mẫu thay vì phân tích bằng số và viết lại bằng chất liệu của mình.
+- Dùng tài sản chưa rõ quyền — quyền dùng được chốt ở bài 04.
+
 ## Brief là gì?
 
 Brief là bản yêu cầu gọn trong một trang, trả lời trước khi quay/dựng bất cứ thứ gì: làm video cho ai xem, mục đích là gì, định dạng nào, dài bao nhiêu, giọng điệu thế nào, và giao bằng chứng gì để biết đã đạt.
@@ -30,3 +54,10 @@ Học theo mẫu là cách nhanh nhất để lên trình, nhưng phân tích kh
 ## Bài tập cuối bài
 
 Điền trọn `templates/brief.md` cho một video thật và phân tích một mẫu tham khảo bằng số liệu ở mục trên. Đạt khi người khác đọc brief của bạn là biết phải làm video nào, cho ai, dài bao nhiêu và kiểm chứng bằng gì.
+
+---
+
+## Bài tiếp theo
+
+- Bài tiếp theo: [Bài 02 — Kịch bản](02-kich-ban.md)
+- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)
