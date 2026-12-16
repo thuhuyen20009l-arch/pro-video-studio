@@ -13,6 +13,10 @@ The sample clip in this repository (`examples/mini-film/sample.mp4`) is a self-g
 
 This 30-second vertical demo is a process overview built from this repository's own self-generated test clip. It shows the studio workflow in order — brief and script, storyboard, timeline, subtitles, and QA — so you can see what the 10 lessons produce before you start. It is an honest workflow overview, not a finished sample film.
 
+## For AI coding agents (Codex, Claude Code, and others)
+
+If you are a coding agent, start with [AGENTS.md](AGENTS.md). It gives the read order (README, then `docs/01`–`10`, then `templates/`, then `examples/mini-film`), the single verification command (`bash scripts/run_tests.sh`), and the hard rules for this repository — so an agent can carry out the full brief-to-publish workflow without step-by-step human instructions.
+
 This repository teaches how to make a video from start to finish the way a small film studio works: a clear brief, a script, a storyboard and shot list, scene building, timeline assembly, audio processing, subtitles, publishing, and a self-review quality-assurance (QA) pass before delivery.
 
 Every lesson comes with measurable pass/fail criteria. This repository does not promise to turn a beginner into a director in one sitting, and it does not promise that every AI tool runs on a weak machine. The core uses lightweight FFmpeg and Python — no GPU required.
