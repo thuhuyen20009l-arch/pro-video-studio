@@ -10,6 +10,7 @@ Mọi thay đổi đáng chú ý của repo được ghi ở đây, theo định
 
 - README: mục "Học xong bạn làm được gì" với thời gian học phần lõi và công cụ tối thiểu; mục lục 10 bài liên kết trực tiếp tới từng file `docs/`; sơ đồ quy trình Mermaid; badge trạng thái CI.
 - Chuẩn cấu trúc cho cả 10 bài `docs/`: Mục tiêu — Đầu ra đo được — Công cụ — Tiêu chí đạt — Lỗi thường gặp — Bài tiếp theo, kèm liên kết qua lại giữa các bài (trước đây các bài chưa liên kết lẫn nhau).
+- Mục "English summary" ở đầu README (dịch đúng phạm vi đã kiểm chứng, ghi rõ giới hạn) để người học quốc tế tìm thấy repo.
 - Hạ tầng repo: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, mẫu issue (báo lỗi, hỏi bài học) và mẫu pull request.
 - `scripts/run_tests.sh`: một lệnh chạy toàn bộ kiểm tra nhẹ; GitHub Actions (`.github/workflows/ci.yml`) chạy lệnh này trên push/PR.
 - `examples/mini-film/EVIDENCE.md` kèm contact sheet ba frame QA: tách bạch phần đã kiểm chứng với phần chỉ ở mức nguyên tắc.
