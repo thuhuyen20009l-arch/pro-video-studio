@@ -1,5 +1,11 @@
 # Tự dựng video như một xưởng phim chuyên nghiệp
 
+[![10 bài học](https://img.shields.io/badge/10_bài_học-FFmpeg_%2B_Python-2563eb)](docs/01-brief-va-mau-tham-khao.md) [![Không cần GPU](https://img.shields.io/badge/GPU-không_cần-16a34a)](#cần-gì-để-bắt-đầu) [![License MIT](https://img.shields.io/github/license/thuhuyen20009l-arch/pro-video-studio)](#giấy-phép)
+
+![Ảnh bìa repo: ba khung hình clip mẫu dọc theo thời gian](assets/cover.jpg)
+
+Clip mẫu trong repo (file `examples/mini-film/sample.mp4`) là clip test tự sinh để học quy trình hậu kỳ và QA; hộp cam di chuyển trái → giữa → phải là chuyển động có chủ đích để kiểm khung hình và mốc thời gian, không phải phim mẫu thành phẩm.
+
 Repo này dạy quy trình làm một video từ đầu tới cuối theo cách làm việc của một xưởng phim nhỏ: có brief rõ ràng, kịch bản, storyboard, shot-list, dựng cảnh, dựng timeline, xử lý tiếng, phụ đề, xuất bản và vòng kiểm tra chất lượng (QA) tự xem lại trước khi giao.
 
 Mọi bài học đều đi kèm tiêu chí "đạt hay chưa đạt" đo được. Repo không hứa biến người mới thành đạo diễn lớn sau một buổi, và không hứa mọi công cụ AI đều chạy trên máy yếu. Phần lõi dùng FFmpeg và Python nhẹ, không cần GPU.
@@ -92,7 +98,18 @@ examples/      mini-film: ví dụ trọn vòng từ kịch bản tới file xu�
 exercises.md   bài tập từng chặng kèm tiêu chí đạt
 tools.md       ma trận công cụ theo khâu, máy yếu hay cần GPU/API
 LICENSE        giấy phép MIT cho toàn bộ repo
+assets/          ảnh bìa dùng ở đầu README và khi chia sẻ repo
 ```
+
+## Chia sẻ repo này
+
+Repo được viết để người khác học được mà không cần gặp tác giả: cứ gửi link repo cho người đang tập làm video, chỉ họ tới mục "Chạy ví dụ đầu tiên trong vài phút" là chạy được bài đầu. Nếu repo giúp ích, hãy star để đánh dấu đã học và fork khi muốn sửa thành phiên bản của riêng mình.
+
+Một câu giới thiệu copy được:
+
+> Repo tiếng Việt dạy dựng video như một xưởng phim nhỏ: brief, kịch bản, storyboard, dựng cảnh bằng code, tiếng, phụ đề, xuất bản và QA đo được bằng FFmpeg/Python nhẹ, không cần GPU cho phần lõi.
+
+Hãy chia sẻ ở nơi được phép giới thiệu repo học tập và chỉ chia sẻ khi bạn thật sự thấy repo hữu ích; đừng đăng lặp nhiều nơi cùng một nội dung. Người học có kết quả thật từ bài tập mới là cách repo lan truyền bền nhất.
 
 ## Giấy phép
 
