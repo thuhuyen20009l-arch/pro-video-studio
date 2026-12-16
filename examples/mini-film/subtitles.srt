@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,000
+Một khung hình tốt bắt đầu từ ý rõ ràng.
+
+2
+00:00:02,000 --> 00:00:04,000
+Chuyển động phải có nhịp, không đứng yên.
+
+3
+00:00:04,000 --> 00:00:06,000
+Tự xem lại frame rồi mới xuất bản.

@@ -1,0 +1,19 @@
+# Render output and temporary files
+**/out/
+*.tmp
+*.part
+*.log
+
+# Caches and editor/OS noise
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+.DS_Store
+.idea/
+.vscode/
+
+# Local frames extracted for QA (keep only reviewed stills if needed)
+**/qa/*.png
+**/qa/*.jpg
