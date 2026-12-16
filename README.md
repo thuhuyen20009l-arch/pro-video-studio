@@ -7,6 +7,12 @@
 
 The sample clip in this repository (`examples/mini-film/sample.mp4`) is a self-generated test clip for learning post-production and QA. The orange box moving left, center, then right is deliberate motion for checking framing and timing — it is not a finished sample film.
 
+## Watch the 30-second demo
+
+[Watch the 30-second demo (MP4)](assets/demo-pro-video-studio-30s.mp4) · [Demo subtitles (SRT)](assets/demo-pro-video-studio-30s.srt)
+
+This 30-second vertical demo is a process overview built from this repository's own self-generated test clip. It shows the studio workflow in order — brief and script, storyboard, timeline, subtitles, and QA — so you can see what the 10 lessons produce before you start. It is an honest workflow overview, not a finished sample film.
+
 This repository teaches how to make a video from start to finish the way a small film studio works: a clear brief, a script, a storyboard and shot list, scene building, timeline assembly, audio processing, subtitles, publishing, and a self-review quality-assurance (QA) pass before delivery.
 
 Every lesson comes with measurable pass/fail criteria. This repository does not promise to turn a beginner into a director in one sitting, and it does not promise that every AI tool runs on a weak machine. The core uses lightweight FFmpeg and Python — no GPU required.

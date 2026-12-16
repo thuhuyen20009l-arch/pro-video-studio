@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:04,000
+Make video like a professional
+film studio.
+
+2
+00:00:04,000 --> 00:00:08,000
+Brief, script, storyboard:
+plan before you edit.
+
+3
+00:00:08,000 --> 00:00:13,000
+Real sample motion: the box
+moves left to right.
+
+4
+00:00:13,000 --> 00:00:17,000
+Subtitle validator: PASS,
+3 cues, 0 warnings.
+
+5
+00:00:17,000 --> 00:00:21,000
+Loudness measured at
+-13.96 LUFS (target -14).
+
+6
+00:00:21,000 --> 00:00:25,000
+QA: review start, middle,
+and end frames yourself.
+
+7
+00:00:25,000 --> 00:00:30,000
+Try the mini-film example:
+no GPU needed for the core.
