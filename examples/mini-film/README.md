@@ -1,11 +1,11 @@
-# Ví dụ mini-film — chạy trọn vòng trong vài phút
+# Mini-film example — run the full loop in a few minutes
 
-Ví dụ này tự sinh toàn bộ hình và tiếng bằng FFmpeg `lavfi`. Không cần tải tài sản nào, không cần GPU, không cần khóa API.
+This example generates all image and sound with FFmpeg `lavfi`. No downloads, no GPU, no API keys.
 
-## Các bước
+## Steps
 
 ```bash
-# ở thư mục gốc của repo
+# at the repository root
 bash examples/mini-film/make_test_clip.sh
 python3 code/validate_srt.py examples/mini-film/subtitles.srt
 bash code/postprocess.sh \
@@ -19,16 +19,16 @@ for t in 0.5 3 5.5; do
 done
 ```
 
-Mở ba frame vừa trích: hộp cam phải ở ba vị trí khác nhau (trái, giữa, phải), tiêu đề và đồng hồ thời gian không tràn khung, không bị cắt. Đó là vòng QA đầu tiên của xưởng phim, thu nhỏ trong 6 giây.
+Open the three extracted frames: the orange box must sit in three different positions (left, center, right), the title and timecode must not overflow or get cut. That is the studio's first QA loop, shrunk into 6 seconds.
 
-## Kết quả đã kiểm chứng khi tạo repo
+## Verified results when the repository was created
 
-- `sample.mp4` trong thư mục này là bản cuối của ví dụ (hình 720x1280, 30 fps, khoảng 6 giây, có luồng tiếng AAC và luồng phụ đề mov_text, dung lượng dưới 2 MB).
-- Âm lượng đo lại sau chuẩn hóa loudnorm quanh mức đích -14 LUFS (kiểm bằng `volumedetect` và metadata loudnorm do `code/postprocess.sh` in ra).
-- Phụ đề mẫu qua `code/validate_srt.py` với mã thoát 0 và trích lại từ file cuối vẫn giữ đúng ba câu tiếng Việt.
+- `sample.mp4` in this folder is the finished example file (720x1280 picture, 30 fps, about 6 seconds, with an AAC audio stream and a mov_text subtitle stream, under 2 MB).
+- Loudness re-measured after loudnorm normalization sits around the −14 LUFS target (checked with `volumedetect` and the loudnorm metadata printed by `code/postprocess.sh`).
+- The sample subtitles pass `code/validate_srt.py` with exit code 0, and extracting them back from the final file keeps the same three English lines.
 
-Số đo chính xác còn tùy phiên bản FFmpeg trên máy của bạn; hãy chạy lại và đọc log trên máy mình thay vì tin vào số trong tài liệu này.
+Exact numbers depend on the FFmpeg version on your machine; re-run and read your own log instead of trusting the numbers in this document.
 
-## Bài học thật từ lần chạy đầu
+## A real lesson from the first run
 
-Bản thử đầu dùng `drawbox` với biểu thức `x='80+55*t'` và hộp cam **không xuất hiện** trong frame đã trích. Sau khi tự xem frame, ví dụ được sửa sang cách `overlay` với cùng biểu thức vị trí và hộp cam di chuyển đúng mốc. Đây đúng là lý do bài 10 bắt buộc tự xem frame: lệnh chạy không lỗi không có nghĩa hình đã đúng.
+The first attempt used `drawbox` with the expression `x='80+55*t'`, and the orange box **did not appear** in the extracted frames. After reviewing the frames, the example was fixed to use `overlay` with the same position expression, and the box now moves at the right timestamps. This is exactly why Lesson 10 requires reviewing frames yourself: a command that runs without error does not mean the picture is right.

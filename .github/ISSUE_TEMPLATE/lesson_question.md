@@ -1,18 +1,18 @@
 ---
-name: Hỏi bài học
-about: Chưa rõ một bài, một lệnh mẫu hoặc một tiêu chí đạt trong docs/
-title: "[hỏi] "
+name: Lesson question
+about: Something in a lesson, a sample command, or a pass criterion is unclear
+title: "[question] "
 labels: question
 ---
 
-## Bài và mục nào bạn chưa rõ?
+## Which lesson and section is unclear?
 
-<!-- Ví dụ: Bài 08, mục "Định dạng SRT". -->
+<!-- Example: Lesson 08, "SRT format". -->
 
-## Bạn đã thử gì rồi?
+## What have you already tried?
 
-<!-- Lệnh đã chạy, file đã xem, kết quả nhận được (xoá thông tin riêng). -->
+<!-- Commands run, files reviewed, results obtained (personal information removed). -->
 
-## Câu hỏi cụ thể
+## Your specific question
 
-<!-- Hỏi một điều rõ ràng để được trả lời gọn. -->
+<!-- Ask one clear thing so the answer can stay short. -->

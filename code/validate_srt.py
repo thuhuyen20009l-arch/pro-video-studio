@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Validator SRT không cần thư viện ngoài.
+"""SRT validator with no external libraries.
 
-Kiểm tra:
-- số thứ tự khối đúng dần và đúng thứ tự
-- định dạng thời gian HH:MM:SS,mmm --> HH:MM:SS,mmm
-- thời điểm bắt đầu trước kết thúc trong cùng một khối
-- các khối không chồng thời gian và tăng dần
-- không khối nào trống chữ
+Checks:
+- cue numbers are sequential and in order
+- timestamp format HH:MM:SS,mmm --> HH:MM:SS,mmm
+- start precedes end within the same cue
+- cues do not overlap in time and increase monotonically
+- no cue has empty text
 
-Mã thoát:
-  0 = đạt (không lỗi; có thể có cảnh báo)
-  1 = còn lỗi (hoặc có cảnh báo khi chạy --strict)
-  2 = sai cách gọi hoặc không đọc được file
+Exit codes:
+  0 = pass (no errors; warnings may exist)
+  1 = errors remain (or warnings when running with --strict)
+  2 = usage error or unreadable file
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def validate_text(content: str):
 
     text = content.replace("\r\n", "\n").replace("\r", "\n")
     if not text.strip():
-        return ["File trống, không có khối phụ đề nào."], warnings, cues
+        return ["Empty file: no subtitle cues found."], warnings, cues
 
     # Split on blank lines, keeping track of starting line numbers roughly.
     blocks = re.split(r"\n\s*\n", text.strip())
@@ -72,53 +72,53 @@ def validate_text(content: str):
             cursor += len(lines)
 
         if len(lines) < 2:
-            errors.append(f"Dòng {start_line_no}: khối #{bi} thiếu dòng thời gian hoặc thiếu chữ.")
+            errors.append(f"Line {start_line_no}: cue #{bi} is missing its timestamp line or its text.")
             continue
 
         index_line = lines[0].strip()
         if not INDEX_RE.match(index_line):
-            errors.append(f"Dòng {start_line_no}: dòng đầu tiên phải là số thứ tự, gặp: {index_line!r}")
+            errors.append(f"Line {start_line_no}: first line must be a cue number, got: {index_line!r}")
         else:
             got = int(index_line)
             if got != expected_index:
                 errors.append(
-                    f"Dòng {start_line_no}: số thứ tự lệch thứ tự (chờ đợi {expected_index}, gặp {got})."
+                    f"Line {start_line_no}: cue number out of sequence (expected {expected_index}, got {got})."
                 )
             expected_index = got + 1
 
         m = TS_RE.match(lines[1].strip())
         if not m:
-            errors.append(f"Dòng {start_line_no + 1}: định dạng thời gian sai: {lines[1]!r}")
+            errors.append(f"Line {start_line_no + 1}: invalid timestamp format: {lines[1]!r}")
             continue
 
-        # Phút/giây phải trong khoảng 00-59; regex hai chữ số vẫn nhận 60-99.
+        # Minutes/seconds must be within 00-59; the two-digit regex still accepts 60-99.
         if int(m.group(2)) > 59 or int(m.group(3)) > 59 or int(m.group(6)) > 59 or int(m.group(7)) > 59:
-            errors.append(f"Dòng {start_line_no + 1}: phút/giây vượt quá 59: {lines[1]!r}")
+            errors.append(f"Line {start_line_no + 1}: minutes/seconds above 59: {lines[1]!r}")
             continue
 
         start_ms = to_ms(*m.group(1, 2, 3, 4))
         end_ms = to_ms(*m.group(5, 6, 7, 8))
 
         if end_ms <= start_ms:
-            errors.append(f"Dòng {start_line_no}: thời điểm kết thúc không sau bắt đầu.")
+            errors.append(f"Line {start_line_no}: end time is not after start time.")
         if prev_start is not None and start_ms < prev_start:
-            errors.append(f"Dòng {start_line_no}: khối đi ngược thời gian so với khối trước.")
+            errors.append(f"Line {start_line_no}: cue goes backward in time versus the previous cue.")
         if prev_end is not None and start_ms < prev_end:
-            errors.append(f"Dòng {start_line_no}: khối chồng thời gian với khối trước (overlap).")
+            errors.append(f"Line {start_line_no}: cue overlaps in time with the previous cue (overlap).")
 
         body_lines = lines[2:]
         body = "\n".join(body_lines).strip()
         if not body:
-            errors.append(f"Dòng {start_line_no}: khối phụ đề trống chữ.")
+            errors.append(f"Line {start_line_no}: subtitle cue has empty text.")
         else:
             if end_ms > start_ms and (end_ms - start_ms) > 7000:
-                warnings.append(f"Dòng {start_line_no}: khối kéo dài trên 7 giây, nên chia nhỏ.")
+                warnings.append(f"Line {start_line_no}: cue longer than 7 seconds; consider splitting it.")
             for bl in body_lines:
                 if len(bl) > 42:
-                    warnings.append(f"Dòng {start_line_no}: một dòng quá dài ({len(bl)} ký tự), nên ngắt ngắn hơn.")
+                    warnings.append(f"Line {start_line_no}: one line is too long ({len(bl)} characters); break it shorter.")
                     break
             if len(body_lines) > 2:
-                warnings.append(f"Dòng {start_line_no}: khối có trên 2 dòng chữ.")
+                warnings.append(f"Line {start_line_no}: cue has more than 2 text lines.")
 
         cues.append(Cue(index_line=index_line, start_ms=start_ms, end_ms=end_ms,
                         text=body, first_line_no=start_line_no))
@@ -126,7 +126,7 @@ def validate_text(content: str):
         prev_end = end_ms
 
     if not cues and not errors:
-        errors.append("Không phân tích được khối phụ đề nào.")
+        errors.append("No subtitle cue could be parsed.")
     return errors, warnings, cues
 
 
@@ -140,34 +140,34 @@ def main(argv):
             print(__doc__.strip())
             return 2
         elif arg.startswith("-"):
-            print(f"Lỗi: tùy chọn không biết: {arg}", file=sys.stderr)
-            print("Dùng: python3 validate_srt.py [--strict] đường-dẫn.srt", file=sys.stderr)
+            print(f"Error: unknown option: {arg}", file=sys.stderr)
+            print("Usage: python3 validate_srt.py [--strict] path-to-file.srt", file=sys.stderr)
             return 2
         else:
             paths.append(arg)
     if len(paths) != 1:
-        print("Dùng: python3 validate_srt.py [--strict] đường-dẫn.srt", file=sys.stderr)
+        print("Usage: python3 validate_srt.py [--strict] path-to-file.srt", file=sys.stderr)
         return 2
     path = paths[0]
     try:
         with open(path, "r", encoding="utf-8-sig") as f:
             content = f.read()
     except (OSError, UnicodeDecodeError) as e:
-        print(f"Lỗi: không đọc được file {path}: {e}", file=sys.stderr)
+        print(f"Error: cannot read file {path}: {e}", file=sys.stderr)
         return 2
 
     errors, warnings, cues = validate_text(content)
     for w in warnings:
-        print(f"CẢNH BÁO: {w}")
+        print(f"WARNING: {w}")
     for e in errors:
-        print(f"LỖI: {e}")
+        print(f"ERROR: {e}")
     if errors:
-        print(f"KẾT QUẢ: THẤT BẠI - {len(errors)} lỗi, {len(warnings)} cảnh báo, {len(cues)} khối.")
+        print(f"RESULT: FAIL - {len(errors)} errors, {len(warnings)} warnings, {len(cues)} cues.")
         return 1
     if strict and warnings:
-        print(f"KẾT QUẢ: THẤT BẠI (--strict) - 0 lỗi, {len(warnings)} cảnh báo, {len(cues)} khối.")
+        print(f"RESULT: FAIL (--strict) - 0 errors, {len(warnings)} warnings, {len(cues)} cues.")
         return 1
-    print(f"KẾT QUẢ: ĐẠT - {len(cues)} khối, {len(warnings)} cảnh báo.")
+    print(f"RESULT: PASS - {len(cues)} cues, {len(warnings)} warnings.")
     return 0
 
 

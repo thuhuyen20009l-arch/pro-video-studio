@@ -1,59 +1,59 @@
-# Bài 03 — Storyboard và shot-list
+# Lesson 03 — Storyboard and shot list
 
-## Mục tiêu
+## Objective
 
-Vẽ được từng cảnh và lập shot-list đủ rõ để biết cảnh nào dựng ra sao, theo thứ tự nào.
+Draw every scene and build a shot list clear enough to know how each scene will be built, and in what order.
 
-## Đầu ra đo được
+## Measurable output
 
-- Storyboard gọn cho mọi cảnh quan trọng.
-- Shot-list điền đủ từng cảnh của video.
+- A compact storyboard for every important scene.
+- A shot list completed for every scene of the video.
 
-## Công cụ
+## Tools
 
-- `templates/shot-list.csv` trong repo.
-- Giấy hoặc công cụ vẽ storyboard đơn giản.
+- `templates/shot-list.csv` in this repository.
+- Paper or a simple storyboard-drawing tool.
 
-## Tiêu chí đạt
+## Pass criteria
 
-- Người khác nhìn shot-list là dựng được đúng thứ tự cảnh mà không cần hỏi lại bạn.
+- Another person looking at the shot list can build the scenes in the right order without asking you again.
 
-## Lỗi thường gặp
+## Common mistakes
 
-- Storyboard vẽ đẹp nhưng thiếu shot-list nên lúc dựng vẫn phải đoán.
-- Một cảnh dài không chia nhỏ thành các shot quay/dựng được.
+- A beautiful storyboard with no shot list, so the edit still has to guess.
+- One long scene never broken into buildable shots.
 
-## Storyboard là gì?
+## What is a storyboard?
 
-Storyboard là bản vẽ (hoặc mô tả khung hình) của từng cảnh theo thứ tự thời gian. Shot-list là bảng liệt kê từng cảnh: cảnh đó quay/dựng bằng gì, máy ở đâu, chủ thể làm gì, dài bao lâu, dùng tài sản nào.
+A storyboard is a drawing (or frame description) of each scene in time order. A shot list is a table listing each scene: what it is shot or built with, where the camera sits, what the subject does, how long it lasts, and which assets it uses.
 
-Hai thứ này giúp thấy trước vấn đề: cảnh nào trống, cảnh nào bị chắn, chữ có tràn khung không — trước khi tốn công dựng.
+Together they reveal problems in advance: which scene is empty, which is blocked, whether text overflows the frame — before any editing effort is spent.
 
-## Cách làm storyboard gọn
+## How to make a compact storyboard
 
-1. Chia kịch bản thành từng cảnh theo mỗi thay đổi hình ảnh.
-2. Mỗi cảnh vẽ một khung: chủ thể ở đâu, hướng nhìn của người xem nằm ở đâu, chữ (nếu có) đặt chỗ nào.
-3. Ghi chú chuyển động: camera tĩnh hay di chuyển, chủ thể đi từ đâu tới đâu, vật nào tuyệt đối không được nằm giữa đường nhìn.
-4. Đánh dấu vùng an toàn: trên điện thoại dọc, phần chữ và phụ đề nằm ở vùng giữa-dưới; tránh sát bốn mép.
+1. Split the script into scenes at every visual change.
+2. Draw one frame per scene: where the subject sits, where the viewer looks, and where text (if any) goes.
+3. Note the motion: static or moving camera, where the subject travels from and to, which objects must absolutely never sit in the line of sight.
+4. Mark the safe area: on a vertical phone frame, text and subtitles live in the center-lower zone; avoid hugging all four edges.
 
-## Shot-list
+## Shot list
 
-Dùng `templates/shot-list.csv`. Mỗi dòng một cảnh, gồm: số cảnh, thời lượng, mô tả hình, chuyển động camera, âm thanh, chữ/phụ đề, và nguồn tài sản.
+Use `templates/shot-list.csv`. One row per scene: scene number, duration, visual description, camera movement, sound, on-screen text/subtitles, and asset source.
 
-Quy tắc đo được:
+Measurable rules:
 
-- Tổng thời lượng các cảnh cộng lại phải khớp thời lượng mục tiêu trong brief (dung sai nhỏ).
-- Cảnh nào cũng có chuyển động nhìn thấy được: chủ thể di chuyển, camera dịch/chuyển góc, hoặc ít nhất nhịp hình thay đổi có chủ đích. Cảnh đứng yên hoàn toàn chỉ chấp nhận khi là khoảng lặng có lý do rõ ràng.
-- Không cảnh nào để vật thể chắn tâm điểm ở khung giữa cảnh.
+- The scene durations must add up to the brief's target duration (with small tolerance).
+- Every scene has visible motion: the subject moves, the camera pans or changes angle, or at minimum the visual rhythm changes on purpose. A fully static scene is acceptable only as a deliberate pause with a clear reason.
+- No scene lets an object block the focal point in the middle frame.
 
-## Bài tập cuối bài
+## End-of-lesson exercise
 
-Làm storyboard và shot-list cho video ở bài 02. Đưa cho một người khác đọc bảng và hỏi: "Bạn có dựng lại được video này không?" Nếu họ còn phải hỏi thêm nhiều câu, bảng chưa đạt — bổ sung tới khi không cần hỏi.
+Make a storyboard and shot list for the video from Lesson 02. Hand the table to another person and ask: "Could you rebuild this video from this?" If they still need to ask many questions, the table does not pass yet — add detail until they do not need to ask.
 
 ---
 
-## Bài tiếp theo
+## Next lesson
 
-- Bài trước: [Bài 02 — Kịch bản](02-kich-ban.md)
-- Bài tiếp theo: [Bài 04 — Tiền kỳ: tài sản và quyền dùng](04-tien-ky-tai-san-va-quyen.md)
-- Liên quan: [Bài tập theo từng chặng](../exercises.md) · [Ma trận công cụ](../tools.md)
+- Previous: [Lesson 02 — Script](02-script.md)
+- Next: [Lesson 04 — Pre-production: assets and rights](04-pre-production-assets-and-rights.md)
+- Related: [Stage-by-stage exercises](../exercises.md) · [Tool matrix](../tools.md)

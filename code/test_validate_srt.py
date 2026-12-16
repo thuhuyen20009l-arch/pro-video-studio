@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test tu tao du lieu tam cho validate_srt.py. Chay: python3 code/test_validate_srt.py"""
+"""Self-made tests for validate_srt.py. Run: python3 code/test_validate_srt.py"""
 from __future__ import annotations
 import subprocess, sys, tempfile, unittest
 from pathlib import Path
@@ -11,20 +11,20 @@ import validate_srt  # noqa: E402
 
 GOOD = """1
 00:00:00,000 --> 00:00:02,000
-Xin chao, day la phu de mau.
+Hello, this is a sample subtitle.
 
 2
 00:00:02,500 --> 00:00:04,000
-Dong thu hai khong chong dong truoc.
+The second line does not overlap.
 """
 
 OVERLAP = """1
 00:00:00,000 --> 00:00:03,000
-Khoi mot.
+First cue.
 
 2
 00:00:02,000 --> 00:00:04,000
-Khoi hai chong khoi mot.
+Second cue overlaps the first.
 """
 
 MISSING_TEXT = """1
@@ -32,54 +32,54 @@ MISSING_TEXT = """1
 
 2
 00:00:02,500 --> 00:00:04,000
-Co chu.
+Has text.
 """
 
 OUT_OF_ORDER = """1
 00:00:05,000 --> 00:00:07,000
-Khoi nay den truoc trong file.
+This cue comes first in the file.
 
 2
 00:00:01,000 --> 00:00:03,000
-Khoi nay lech thu tu thoi gian.
+This cue is out of time order.
 """
 
 BAD_INDEX = """1
 00:00:00,000 --> 00:00:02,000
-Mot.
+One.
 
 3
 00:00:02,500 --> 00:00:04,000
-So thu tu bi nhay.
+Number skipped.
 """
 
 
 MINUTES_OVER_59 = """1
 00:60:00,000 --> 00:60:02,000
-Phut vuot qua 59.
+Minutes above 59.
 
 2
 00:61:00,000 --> 00:61:02,000
-Sai ca hai khoi.
+Both cues are wrong.
 """
 
 HOURS_THREE_DIGITS = """1
 100:00:00,000 --> 100:00:02,000
-Gio ba chu so, dinh dang SRT dung hai chu so.
+Three-digit hours; SRT format uses two digits.
 """
 
 MISSING_ARROW = """1
 00:00:00,000 -> 00:00:02,000
-Thieu mui ten dung chuan.
+Missing the standard arrow.
 
 2
 00:00:02,500 --> 00:00:04,000
-Khoi nay dung.
+This cue is correct.
 """
 
 EQUAL_START_END = """1
 00:00:01,000 --> 00:00:01,000
-Ket thuc trung voi bat dau.
+End equals start.
 """
 
 
@@ -92,7 +92,7 @@ class ValidateLogicTests(unittest.TestCase):
 
     def test_overlap_fails(self):
         errors, _, _ = validate_srt.validate_text(OVERLAP)
-        self.assertTrue(any("chồng" in e.lower() or "overlap" in e.lower() for e in errors), errors)
+        self.assertTrue(any("overlap" in e.lower() for e in errors), errors)
 
     def test_missing_text_fails(self):
         errors, _, _ = validate_srt.validate_text(MISSING_TEXT)
@@ -141,7 +141,7 @@ class CliExitCodeTests(unittest.TestCase):
         self.assertEqual(code, 1, out)
 
     def test_cli_missing_file_exit_2(self):
-        r = subprocess.run([sys.executable, str(VALIDATOR), "/tmp/khong-ton-tai-12345.srt"],
+        r = subprocess.run([sys.executable, str(VALIDATOR), "/tmp/does-not-exist-12345.srt"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
 

@@ -1,11 +1,11 @@
-# Kịch bản mẫu — Mini-film 6 giây
+# Sample script — 6-second mini-film
 
-**Thời lượng mục tiêu:** 6 giây · **Định dạng:** dọc 720x1280, 30 fps
+**Target duration:** 6 seconds · **Format:** vertical 720x1280, 30 fps
 
-| # | Thời gian | Lời đọc/chữ | Ghi chú |
+| # | Time | Narration/text | Note |
 |---|---|---|---|
-| 1 | 0–2s | "Một khung hình tốt bắt đầu từ ý rõ ràng." | Tone sine thay giọng đọc trong clip test tự sinh; khi làm video thật, thay bằng giọng đọc đọc đúng câu này |
-| 2 | 2–4s | "Chuyển động phải có nhịp, không đứng yên." | Hộp cam trượt ngang liên tục |
-| 3 | 4–6s | "Tự xem lại frame rồi mới xuất bản." | Kết thúc bằng thông điệp QA |
+| 1 | 0–2s | "A good frame starts with a clear idea." | A sine tone stands in for narration in this self-generated test clip; in a real video, replace it with voice reading this exact line |
+| 2 | 2–4s | "Motion needs rhythm, not stillness." | The orange box slides across continuously |
+| 3 | 4–6s | "Review the frames before you publish." | Ends on the QA message |
 
-Chữ trên hình: tiêu đề "XUONG PHIM MINI" (viết không dấu trong clip test để mọi máy đều hiển thị được; video thật dùng font hỗ trợ tiếng Việt). Phụ đề trong `subtitles.srt` viết tiếng Việt có dấu đầy đủ.
+On-screen text: the title "MINI FILM STUDIO". Subtitles in `subtitles.srt` carry the same three lines in English.

@@ -1,11 +1,11 @@
-# Storyboard mẫu — Mini-film
+# Sample storyboard — mini-film
 
-Khung dọc 720x1280. Vùng an toàn: chữ và phụ đề nằm ở vùng giữa, tránh sát bốn mép.
+Vertical frame 720x1280. Safe area: text and subtitles sit in the middle zone, away from all four edges.
 
-| Cảnh | Thời lượng | Bố cục trong khung | Chuyển động | Vật tuyệt đối không được chắn |
+| Scene | Duration | Layout in frame | Motion | Must never be blocked |
 |---|---|---|---|---|
-| 1 | 0–2s | Nền xanh đậm; hộp cam bắt đầu ở bên trái, phần giữa khung trống; tiêu đề ở vùng giữa-trên | Hộp cam trượt sang phải với tốc độ tăng dần (xuất phát) | Đường hộp cam đi qua phải trống hoàn toàn |
-| 2 | 2–4s | Hộp cam ở nửa phải khung, tiêu đề giữ nguyên vị trí | Hộp tiếp tục trượt, chậm dần khi gần đích (easing) | Hộp không chạm mép phải; chữ không tràn |
-| 3 | 4–6s | Hộp cam dừng ở vị trí an toàn bên phải, vẫn trong khung | Hộp đứng yên ở đích sau khi tới nơi; tổng thể clip đã có chuyển động rõ ở cảnh 1–2 | Không thêm vật mới che tâm điểm ở cuối clip |
+| 1 | 0–2s | Dark-blue background; orange box starts at the left, the middle of the frame stays empty; title in the upper-middle zone | Orange box slides right with increasing speed (departure) | The box's path must stay completely clear |
+| 2 | 2–4s | Orange box in the right half of the frame, title unchanged | Box keeps sliding, slowing near the target (easing) | Box must not touch the right edge; text must not overflow |
+| 3 | 4–6s | Orange box stops at a safe position on the right, still inside the frame | Box rests at the target after arriving; the clip as a whole already showed clear motion in scenes 1–2 | No new object may cover the focal point at the end |
 
-Bài học rút từ storyboard: nếu hộp chạm mép hoặc chữ tràn, lỗi lộ ra ngay ở bước vẽ này, trước khi tốn công dựng.
+Lesson from the storyboard: if the box touched the edge or text overflowed, the fault would show at the drawing stage, before any editing effort was spent.

@@ -1,56 +1,56 @@
-# Bài tập theo từng chặng
+# Stage-by-stage exercises
 
-Mỗi chặng có một sản phẩm cụ thể và tiêu chí đạt đo được. Chưa đạt thì làm lại chặng đó, đừng nhảy sang chặng sau.
+Each stage has a concrete deliverable and measurable pass criteria. If a stage does not pass, redo that stage — do not jump ahead.
 
-## Chặng 0 — Đọc hiểu quy trình
+## Stage 0 — Understand the workflow
 
-- Sản phẩm: tự kể lại đủ 7 khâu (brief → kịch bản → storyboard → tiền kỳ → dựng → hậu kỳ tiếng/phụ đề → xuất bản/QA) bằng lời của mình.
-- Đạt khi: kể đúng thứ tự, nói được vì sao phải kiểm tra trước khi giao.
+- Deliverable: retell all 7 stages (brief → script → storyboard → pre-production → build → audio/subtitle post-production → export/QA) in your own words.
+- Pass when: you tell them in the right order and can say why checking comes before delivery.
 
-## Chặng 1 — Brief một trang
+## Stage 1 — One-page brief
 
-- Sản phẩm: điền `templates/brief.md` cho một video thật của bạn.
-- Đạt khi: có đủ người xem mục tiêu, một thông điệp chính, định dạng dọc/ngang, thời lượng mục tiêu và một mốc tham khảo được phân tích hợp pháp (xem bài 01).
+- Deliverable: complete `templates/brief.md` for one real video of yours.
+- Pass when: it contains the target audience, one main message, vertical/horizontal format, target duration, and one legally analyzed reference sample (see Lesson 01).
 
-## Chặng 2 — Kịch bản đọc được trong thời gian mục tiêu
+## Stage 2 — Script readable within the target time
 
-- Sản phẩm: kịch bản theo `templates/script.md`, đọc thành tiếng bấm giờ.
-- Đạt khi: thời gian đọc thật lệch không quá 15% so với thời lượng mục tiêu; không có câu nào phải nín hơi giữa chừng một cách bất tự nhiên.
+- Deliverable: a script per `templates/script.md`, read aloud and timed.
+- Pass when: real reading time misses the target duration by no more than 15%; no sentence forces an unnatural mid-sentence breath hold.
 
-## Chặng 3 — Storyboard và shot-list
+## Stage 3 — Storyboard and shot list
 
-- Sản phẩm: bảng shot-list theo `templates/shot-list.csv`, mỗi cảnh một dòng.
-- Đạt khi: người khác nhìn bảng là dựng lại được video mà không cần hỏi thêm; mọi cảnh đều ghi rõ nguồn hình/tiếng.
+- Deliverable: a shot-list table per `templates/shot-list.csv`, one row per scene.
+- Pass when: another person reading the table can rebuild the video without asking more; every scene states its image/sound source clearly.
 
-## Chặng 4 — Dựng clip test chuyển động thật
+## Stage 4 — Build a test clip with real motion
 
-- Sản phẩm: clip 5–10 giây có vật thể hoặc camera chuyển động, chạy `examples/mini-film/make_test_clip.sh` rồi tự làm phiên bản của riêng mình.
-- Đạt khi: trích 3 frame (đầu/giữa/cuối) đều thấy chuyển động khác nhau; không có khung nào bị vật chắn mất tâm điểm; chữ nằm gọn trong khung.
+- Deliverable: a 5–10 second clip with a moving object or moving camera — run `examples/mini-film/make_test_clip.sh`, then make your own version.
+- Pass when: 3 extracted frames (start/middle/end) all show different motion; no frame loses the focal point behind an object; text sits neatly inside the frame.
 
-## Chặng 5 — Hậu kỳ tiếng đo được
+## Stage 5 — Measurable audio post-production
 
-- Sản phẩm: file đã qua `code/postprocess.sh`.
-- Đạt khi: báo cáo đo lại ghi rõ mean/max volume; không clipping (max volume dưới 0 dB, lý tưởng quanh −1 dB hoặc thấp hơn); nghe bằng tai thấy giọng rõ hơn nhạc nền.
+- Deliverable: a file processed through `code/postprocess.sh`.
+- Pass when: the re-measure report states mean/max volume clearly; no clipping (max volume below 0 dB, ideally around −1 dB or lower); by ear, the voice is clearer than the background music.
 
-## Chặng 6 — Phụ đề đúng mốc, một lớp
+## Stage 6 — Subtitles at the right timestamps, one layer
 
-- Sản phẩm: file `.srt` qua được `code/validate_srt.py` (exit code 0).
-- Đạt khi: validator xanh; mở video thấy đúng một lớp phụ đề; đọc soát thủ công không sót câu.
+- Deliverable: an `.srt` file passing `code/validate_srt.py` (exit code 0).
+- Pass when: the validator is green; opening the video shows exactly one subtitle layer; a manual proofread misses no sentence.
 
-## Chặng 7 — Xuất bản có bằng chứng
+## Stage 7 — Export with evidence
 
-- Sản phẩm: file cuối kèm kết quả ffprobe (độ phân giải, fps, thời lượng, có đủ stream hình và tiếng).
-- Đạt khi: số đo khớp mục tiêu đã ghi trong brief ở bài 01.
+- Deliverable: the final file plus ffprobe results (resolution, fps, duration, presence of video and audio streams).
+- Pass when: measured numbers match the targets recorded in the brief from Lesson 01.
 
-## Chặng 8 — QA và rút kinh nghiệm
+## Stage 8 — QA and takeaways
 
-- Sản phẩm: checklist `templates/qa-checklist.md` đã điền cho video của bạn.
-- Đạt khi: mọi dòng đều có đánh dấu đạt/chưa đạt kèm ghi chú; lỗi tìm thấy được sửa và kiểm lại, không để lại dòng "chưa kiểm".
+- Deliverable: the `templates/qa-checklist.md` checklist completed for your video.
+- Pass when: every line is marked pass/fail with a note; faults found are fixed and re-checked, with no line left as "not checked".
 
-## Năm lỗi kinh điển cần tránh
+## Five classic faults to avoid
 
-1. **Ảnh tĩnh giả dạng video.** Một ảnh đứng yên để năm giây không phải cảnh phim. Cảnh thật cần chuyển động: vật di chuyển, camera dịch, hoặc ít nhất là nhịp hình có chủ đích. Kiểm chứng bằng cách trích 3 frame cách nhau — giống hệt nhau là trượt.
-2. **Giọng đọc quá chậm.** Lời đọc chậm hơn nhịp nói tự nhiên khiến người xem bỏ. Đọc thử bấm giờ ở chặng 2; nếu thừa thời gian, cắt chữ chứ đừng kéo nhịp.
-3. **Phụ đề chồng hai lớp.** Thường do vừa nhúng phụ đề cứng vào hình vừa thêm phụ đề mềm. Chỉ giữ một lớp: hoặc nhúng trong file xuất, hoặc để file phụ đề rời — kiểm bằng cách xem frame giữa cảnh có thoại.
-4. **Nhân vật/chủ thể bị vật chắn.** Cây, biển báo, vật trang trí nằm giữa đường camera là lỗi khung hình, không phải "chi tiết phong phú". Tự xem frame ở mọi mốc trước khi giao.
-5. **Nhầm fps máy ảo với fps điện thoại thật.** Số fps đo trên máy render yếu (đặc biệt render phần mềm không GPU) không đại diện cho máy người xem. Chỉ khẳng định fps của file xuất bằng ffprobe, và fps trải nghiệm thật phải kiểm trên thiết bị thật.
+1. **A still photo pretending to be video.** One frozen image held for five seconds is not a film scene. A real scene needs motion: a moving subject, a moving camera, or at least a deliberate visual rhythm. Verify by extracting 3 spaced frames — identical frames mean failure.
+2. **Narration too slow.** Copy slower than natural speech makes viewers leave. Test-read and time it at Stage 2; if there is spare time, cut words instead of dragging the pace.
+3. **Doubled subtitle layers.** Usually from both hard-burning subtitles into the picture and adding a soft subtitle layer. Keep exactly one layer: burned into the export, or a separate subtitle file — check by viewing a frame with dialogue.
+4. **Subject blocked by an object.** A tree, sign, or decoration sitting between camera and subject is a framing fault, not "rich detail". Review frames at every timestamp before delivery.
+5. **Confusing a virtual machine's fps with a real phone's fps.** Numbers measured on a weak software-render machine do not represent the viewer's machine. Only claim the exported file's fps from ffprobe, and verify real playback fps on a real device.

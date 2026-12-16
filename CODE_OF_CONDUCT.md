@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Bộ quy tắc này áp dụng cho mọi không gian của repo (issue, pull request, thảo luận). Văn bản dưới đây là [Contributor Covenant](https://www.contributor-covenant.org/) phiên bản 2.1, được dùng nguyên văn để chuẩn mực ứng xử rõ ràng và nhất quán với các dự án mã nguồn mở khác; nguồn chính thức: https://www.contributor-covenant.org/version/2/1/code_of_conduct/
+This code of conduct applies to every space of this repository (issues, pull requests, discussions). The text below is the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1, used verbatim so that conduct standards are clear and consistent with other open-source projects; official source: https://www.contributor-covenant.org/version/2/1/code_of_conduct/
 
 ## Our Pledge
 

@@ -1,27 +1,27 @@
 ---
-name: Báo lỗi
-about: Script, lệnh hoặc liên kết trong repo chạy sai hoặc hỏng
-title: "[lỗi] "
+name: Bug report
+about: A script, command, or link in the repository is broken or wrong
+title: "[bug] "
 labels: bug
 ---
 
-## Đã chạy lệnh nào?
+## Which command did you run?
 
 ```bash
-# dán lệnh bạn chạy (đã xoá mọi thư/khoá/thông tin riêng)
+# paste the command you ran (with all secrets/keys/personal info removed)
 ```
 
-## Kết quả mong đợi và kết quả thật
+## Expected vs actual result
 
-- Mong đợi:
-- Nhận được:
+- Expected:
+- Actual:
 
-## Môi trường
+## Environment
 
-- Hệ điều hành:
-- `ffmpeg -version` (dòng đầu):
+- Operating system:
+- `ffmpeg -version` (first line):
 - `python3 --version`:
 
-## Bằng chứng thêm
+## Extra evidence
 
-<!-- ffprobe rút gọn, frame QA, validator output. Xoá đường dẫn máy riêng và secret trước khi dán. -->
+<!-- Trimmed ffprobe output, QA frames, validator output. Remove private paths and secrets before pasting. -->

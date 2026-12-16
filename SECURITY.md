@@ -1,19 +1,19 @@
-# Chính sách bảo mật
+# Security policy
 
-Repo này gồm tài liệu giảng dạy và các script nhẹ (FFmpeg/Python) chạy trên máy người học. Không có máy chủ, cơ sở dữ liệu hay tài khoản người dùng nào trong repo.
+This repository contains teaching documents and lightweight scripts (FFmpeg/Python) that run on the learner's machine. There is no server, database, or user account in this repository.
 
-## Không bao giờ đưa vào issue/PR
+## Never put in an issue or PR
 
-- Mật khẩu, token, khoá API, cookie hay bất kỳ secret nào.
-- Email, số điện thoại, đường dẫn máy riêng hay log chưa lọc thông tin cá nhân.
+- Passwords, tokens, API keys, cookies, or any secret.
+- Email addresses, phone numbers, private machine paths, or logs containing unfiltered personal information.
 
-Nếu một ví dụ cần file cấu hình, hãy dùng giá trị giả lập như `your-api-key-here`.
+If an example needs a config file, use placeholder values such as `your-api-key-here`.
 
-## Báo cáo lỗ hổng
+## Reporting a vulnerability
 
-Nếu phát hiện script trong repo có lỗ hổng làm hại máy người chạy (ví dụ xoá/đọc file ngoài phạm vi người dùng chỉ định), hãy mở issue chỉ ghi "báo cáo bảo mật" kèm mô tả ngắn ***không chứa dữ liệu thật*** để được hướng dẫn cách gửi chi tiết an toàn. Đừng dán secret hay dữ liệu cá nhân vào issue công khai.
+If a script in this repository has a flaw that could harm the machine running it (for example deleting or reading files outside the paths the user specified), open an issue titled only "security report" with a short description that contains **no real data**, to get instructions for sending details safely. Never paste secrets or personal data into a public issue.
 
-## Phạm vi
+## Scope
 
-- Script trong `code/` và `examples/` chỉ đọc/ghi các đường dẫn người chạy truyền vào.
-- Người chạy tự chịu trách nhiệm đọc `tools.md` để biết công cụ nào cần khoá API riêng và quyền dùng của từng tài sản.
+- Scripts in `code/` and `examples/` only read/write the paths the runner passes to them.
+- Runners are responsible for reading `tools.md` to know which tools need separate API keys, and for each asset's usage rights.

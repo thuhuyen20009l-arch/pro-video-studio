@@ -1,6 +1,6 @@
 # Changelog
 
-Mọi thay đổi đáng chú ý của repo được ghi ở đây, theo định dạng [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và repo tuân thủ [Semantic Versioning](https://semver.org/lang/vi/) ở mức bản phát hành.
+All notable changes to this repository are recorded here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow [Semantic Versioning](https://semver.org/) at release level.
 
 ## [Unreleased]
 
@@ -8,31 +8,31 @@ Mọi thay đổi đáng chú ý của repo được ghi ở đây, theo định
 
 ### Added
 
-- README: mục "Học xong bạn làm được gì" với thời gian học phần lõi và công cụ tối thiểu; mục lục 10 bài liên kết trực tiếp tới từng file `docs/`; sơ đồ quy trình Mermaid; badge trạng thái CI.
-- Chuẩn cấu trúc cho cả 10 bài `docs/`: Mục tiêu — Đầu ra đo được — Công cụ — Tiêu chí đạt — Lỗi thường gặp — Bài tiếp theo, kèm liên kết qua lại giữa các bài (trước đây các bài chưa liên kết lẫn nhau).
-- Mục "English summary" ở đầu README (dịch đúng phạm vi đã kiểm chứng, ghi rõ giới hạn) để người học quốc tế tìm thấy repo.
-- Hạ tầng repo: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, mẫu issue (báo lỗi, hỏi bài học) và mẫu pull request.
-- `scripts/run_tests.sh`: một lệnh chạy toàn bộ kiểm tra nhẹ; GitHub Actions (`.github/workflows/ci.yml`) chạy lệnh này trên push/PR.
-- `examples/mini-film/EVIDENCE.md` kèm contact sheet ba frame QA: tách bạch phần đã kiểm chứng với phần chỉ ở mức nguyên tắc.
-- Test validator bổ sung cho các ca biên: phút/giây vượt 59, giờ ba chữ số, thiếu mũi tên thời gian, kết thúc trùng bắt đầu.
+- Professional-standard structure for all 10 lessons in `docs/`: Objective — Measurable output — Tools — Pass criteria — Common mistakes — Next lesson, with cross-links between lessons (the lessons were previously unlinked orphans).
+- README first screen with measurable learning outcomes, core study time, minimum tools, a linked table of contents to all 10 lessons, a Mermaid workflow diagram, and a CI status badge.
+- Repository infrastructure: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue templates (bug report, lesson question), and a pull request template.
+- `scripts/run_tests.sh`: one command runs every lightweight check; GitHub Actions (`.github/workflows/ci.yml`) runs it on every push/PR.
+- `examples/mini-film/EVIDENCE.md` with a three-frame QA contact sheet: verified parts separated from principle-only material.
+- Extra validator tests for edge cases: minutes/seconds above 59, three-digit hours, missing time arrow, end time equal to start time.
+- Full English conversion: every reader-facing file (README, all 10 lessons, templates, exercises, tool matrix, example, scripts, and governance files) is now in English, with the sample subtitles and burned-in sample-clip text in English.
 
 ### Fixed
 
-- Validator phụ đề nay báo lỗi khi phút/giây vượt quá 59 (trước đây regex hai chữ số nhận cả 60–99 và tính ra mốc sai).
+- The subtitle validator now errors when minutes/seconds exceed 59 (previously the two-digit regex accepted 60–99 and computed wrong timestamps). Behavior is pinned by tests.
 
 ### Verified
 
-- `bash scripts/run_tests.sh` đạt toàn bộ ở máy tạo repo: 12/12 test validator, cú pháp mọi script shell, validator trên phụ đề mẫu, ffprobe clip mẫu 720×1280.
+- `bash scripts/run_tests.sh` passes in full: 12/12 validator tests, syntax of every shell script, validator on the sample subtitles, ffprobe on the 720×1280 sample clip.
 
 ## [0.1.0] - 2026-12-16
 
 ### Added
 
-- Bản đầu tiên: 10 bài học theo quy trình xưởng phim (`docs/01`–`10`), mẫu brief/kịch bản/shot-list/checklist QA (`templates/`), script hậu kỳ FFmpeg, validator phụ đề SRT kèm test, script tạo khung dự án (`code/`), ví dụ trọn vòng `examples/mini-film/` với clip mẫu 720×1280, 30 fps, cùng `exercises.md`, `tools.md` và giấy phép MIT.
+- First release: 10 lessons following the film-studio workflow (`docs/01`–`10`), brief/script/shot-list/QA-checklist templates (`templates/`), an FFmpeg post-production script, an SRT subtitle validator with tests, a project-skeleton script (`code/`), a full-loop example (`examples/mini-film/`) with a 720×1280, 30 fps sample clip, plus `exercises.md`, `tools.md`, and the MIT license.
 
 ### Verified
 
-- Test validator 8/8 đạt; clip mẫu đo lại đạt loudness quanh đích −14 LUFS; ba frame QA tự xem ở các mốc 0,5s/3s/5,5s.
+- Validator tests 8/8 passed; the sample clip re-measured at loudness around the −14 LUFS target; three QA frames reviewed at 0.5s/3s/5.5s.
 
 [Unreleased]: https://github.com/thuhuyen20009l-arch/pro-video-studio/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/thuhuyen20009l-arch/pro-video-studio/compare/v0.1.0...v0.2.0

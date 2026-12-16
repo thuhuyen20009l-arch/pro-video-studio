@@ -1,27 +1,27 @@
-# Kịch bản — (điền tên video)
+# Script — (enter video title)
 
-**Thời lượng mục tiêu:** giây · **Đọc aloud đo được:** giây (đọc thử và bấm giờ trước khi chốt)
+**Target duration:** seconds · **Measured read-aloud:** seconds (test-read and time it before finalizing)
 
-## Cấu trúc
+## Structure
 
-1. **Mở đầu (móc):** câu/giây đầu tiên phải nêu được vấn đề hoặc hứa hẹn rõ ràng.
-2. **Thân:** các ý theo thứ tự logic, mỗi ý một câu ngắn.
-3. **Kết:** chốt bằng hành động/ý nhớ duy nhất.
+1. **Opening (hook):** the first sentence/seconds must state the problem or promise clearly.
+2. **Body:** ideas in logical order, one short sentence per idea.
+3. **Closing:** conclude with the single action/key idea to remember.
 
-## Lời thoại / lời đọc
+## Dialogue / narration
 
-| # | Cảnh liên quan | Lời đọc | Ghi chú diễn đạt |
+| # | Related scene | Narration | Delivery note |
 |---|---|---|---|
 | 1 |  |  |  |
 | 2 |  |  |  |
 
-## Chữ trên màn hình
+## On-screen text
 
-| Cảnh | Chữ ngắn trên hình | Vị trí dự kiến (tránh sát mép) |
+| Scene | Short on-screen text | Planned position (avoid the edges) |
 |---|---|---|
 |  |  |  |
 
-## Ghi chú
+## Notes
 
-- Câu nào đọc dài hơn dự kiến, cắt ở đây thay vì ép tốc độ đọc.
-- Tên riêng, thuật ngữ: ghi cách viết chuẩn để đối chiếu phụ đề ở bài 08.
+- Any sentence that reads longer than planned: cut it here instead of forcing the reading speed.
+- Proper names and terms: record the standard spelling to check subtitles against in Lesson 08.

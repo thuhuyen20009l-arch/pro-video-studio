@@ -1,35 +1,35 @@
-# Đóng góp cho Pro Video Studio
+# Contributing to Pro Video Studio
 
-Repo này dạy dựng video theo quy trình xưởng phim. Mọi đóng góp đều được chào đón — sửa lỗi chính tả, sửa link hỏng, bổ sung bài tập, hay cải thiện script đều quý như nhau.
+This repository teaches video making through the film-studio workflow. Every contribution is welcome — fixing a typo, repairing a broken link, adding an exercise, or improving a script is equally valuable.
 
-## Chạy kiểm tra trước khi gửi
+## Run the checks before submitting
 
-Một lệnh chạy toàn bộ kiểm tra nhẹ (test validator, cú pháp shell, validator trên file mẫu, ffprobe trên clip mẫu):
+One command runs every lightweight check (validator tests, shell syntax, validator on the sample file, ffprobe on the sample clip):
 
 ```bash
 bash scripts/run_tests.sh
 ```
 
-Script dừng với mã thoát khác 0 nếu một bước hỏng. CI trên GitHub chạy đúng lệnh này cho mọi push và pull request — hãy chạy ở máy mình trước để đỡ một vòng chờ.
+The script stops with a non-zero exit code if a step fails. GitHub Actions (CI) runs exactly this command on every push and pull request — run it on your own machine first to save a round-trip wait.
 
-## Cách làm việc
+## How to work
 
-- Tạo nhánh từ `main` với tên ngắn gọn: `fix/...`, `docs/...`, `feat/...` (ví dụ `docs/sua-link-bai-08`).
-- Thông điệp commit viết ngắn gọn, dạng mệnh lệnh, tiếng Việt hoặc tiếng Anh — nhất quán trong một pull request. Nhìn `git log` của repo là đủ mẫu.
-- Mỗi pull request sửa một việc chính; đừng gộp sửa nội dung với đổi cấu trúc lớn trong cùng một PR.
-- Giữ giọng văn của các bài học: nói rõ "đạt hay chưa đạt" bằng tiêu chí đo được, không tuyên bố quá mức những gì chưa kiểm chứng.
+- Branch from `main` with a short name: `fix/...`, `docs/...`, `feat/...` (for example `docs/fix-link-in-lesson-08`).
+- Write short, imperative commit messages in English — consistent within one pull request. The repository's `git log` is a sufficient style sample.
+- One pull request fixes one main thing; do not mix a content fix with a large restructuring in the same PR.
+- Keep the lessons' voice: state "pass or not yet" with measurable criteria, and never over-claim what has not been verified.
 
-## Phạm vi chấp nhận được
+## Acceptable scope
 
-- Sửa lỗi, bổ sung và làm rõ nội dung đã có; thêm file bằng chứng kiểm chứng cho ví dụ.
-- Sửa script kèm test chứng minh hành vi mới (đặc biệt là `code/validate_srt.py`).
-- Không chép nội dung khoá học, sách hay tài liệu có bản quyền của người khác vào repo.
-- Không thêm testimonial, danh hiệu hay số liệu người dùng không có bằng chứng.
+- Fix, extend, and clarify existing content; add verification-evidence files for the examples.
+- Fix scripts together with tests proving the new behavior (especially `code/validate_srt.py`).
+- Never copy course, book, or other people's copyrighted documentation into this repository.
+- Never add testimonials, titles, or user numbers that have no evidence.
 
-## Tuyệt đối không đưa vào repo
+## Absolutely never in this repository
 
-- Thư, mật khẩu, token, khoá API hay bất kỳ secret nào — kể cả trong issue, PR hay file ví dụ.
-- Email, số điện thoại, đường dẫn tuyệt đối trên máy cá nhân hay thông tin cá nhân của người thứ ba.
-- File lớn không cần thiết (clip thử tự sinh ở bản địa thì để ngoài repo; xem `.gitignore`).
+- Mail, passwords, tokens, API keys, or any secret — including in issues, PRs, or example files.
+- Email addresses, phone numbers, absolute paths on a personal machine, or any third party's personal information.
+- Unnecessary large files (locally generated test clips stay outside the repository; see `.gitignore`).
 
-Nếu lỡ đưa secret vào commit, hãy báo ngay bằng issue chỉ ghi "có secret cần xử lý" (không trích lại secret) để được hướng dẫn gỡ và xoay khoá.
+If a secret slips into a commit, report it at once with an issue that says only "a secret needs handling" (without quoting the secret) to get instructions for removal and rotation.

@@ -1,28 +1,28 @@
-# Brief — (điền tên video)
+# Brief — (enter video title)
 
-- **Tên video:**
-- **Người xem mục tiêu:**
-- **Mục đích:** (xem xong người xem hiểu/làm được gì?)
-- **Thời lượng mục tiêu:** giây
-- **Định dạng xuất:** (ví dụ dọc 720x1280, 30 fps, H.264/AAC trong MP4)
-- **Nơi đăng:** (điện thoại/máy tính, nền tảng nào nếu có)
-- **Phong cách:** (nghiêm túc, vui nhộn, điện ảnh... một câu)
-- **Giới hạn bắt buộc:** (ý phải có, ý cấm dùng, tài sản bắt buộc)
-- **Định nghĩa đạt:** (một câu kiểm được: "xem xong kể lại được ba ý ...")
-- **Hạn chót / ngày giao:** (nếu có)
+- **Video title:**
+- **Target audience:**
+- **Purpose:** (after watching, what will viewers understand or be able to do?)
+- **Target duration:** seconds
+- **Export format:** (for example vertical 720x1280, 30 fps, H.264/AAC in MP4)
+- **Publishing place:** (phone/computer, platform if any)
+- **Style:** (serious, playful, cinematic... in one sentence)
+- **Mandatory limits:** (must-include ideas, forbidden ideas, required assets)
+- **Definition of done:** (one verifiable sentence: "after watching, viewers can recount three ideas ...")
+- **Deadline / delivery date:** (if any)
 
-## Mẫu tham khảo đã phân tích
+## Reference samples analyzed
 
-| Mẫu | Link/nguồn | Giữ lại (nhịp, bố cục, chữ) | Không chép (tài sản, câu chữ, nhạc) |
+| Sample | Link/source | Keep (pacing, composition, text) | Do not copy (assets, wording, music) |
 |---|---|---|---|
 |  |  |  |  |
 
-## Tài sản và quyền dùng
+## Assets and usage rights
 
-| Tài sản | Nguồn | Quyền dùng | Đã có chưa |
+| Asset | Source | Usage rights | Already have it? |
 |---|---|---|---|
 |  |  |  |  |
 
-## Rủi ro biết trước
+## Known risks
 
-- (ví dụ: máy yếu render chậm; giọng đọc phải đọc thử bấm giờ; chữ dễ tràn khung dọc)
+- (for example: weak machine renders slowly; narration must be test-read and timed; text easily overflows a vertical frame)

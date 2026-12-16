@@ -1,34 +1,34 @@
-# Checklist QA — (điền tên video)
+# QA checklist — (enter video title)
 
-Điền sau khi tự xem frame và nghe lại. Mỗi mục ghi kết quả kèm bằng chứng (file/log/mốc giây), không đánh dấu suông.
+Complete after reviewing frames yourself and listening again. Record every item's result with evidence (file/log/second mark); never tick a box empty-handed.
 
-## Hình
+## Picture
 
-- [ ] Frame đầu/giữa/cuối đã trích và tự xem. Bằng chứng: `07_qa/`
-- [ ] Tâm điểm không bị vật thể chắn ở các frame đã xem.
-- [ ] Chữ trên hình không tràn, không cắt, không sát mép khó đọc.
-- [ ] Cảnh có chuyển động nhìn thấy được (trừ khoảng lặng có ghi trong shot-list).
+- [ ] Start/middle/end frames extracted and reviewed by me. Evidence: `07_qa/`
+- [ ] Focal point unblocked in every reviewed frame.
+- [ ] On-screen text does not overflow, get cut, or hug the edges unreadably.
+- [ ] Scenes have visible motion (except deliberate pauses recorded in the shot list).
 
-## Tiếng
+## Sound
 
-- [ ] Giọng đọc tốc độ tự nhiên; thời lượng đọc đối chiếu kịch bản: ___ giây.
-- [ ] Nhạc nền thấp hơn giọng, nghe rõ trên loa điện thoại.
-- [ ] Loudness đo lại sau chuẩn hóa (volumedetect/loudnorm): ___ LUFS, đỉnh ___ dBTP. Log: ___
-- [ ] Không vỡ tiếng khi nghe lại.
+- [ ] Narration at a natural speed; reading duration checked against the script: ___ seconds.
+- [ ] Background music below the voice, clear on a phone speaker.
+- [ ] Loudness re-measured after normalization (volumedetect/loudnorm): ___ LUFS, peak ___ dBTP. Log: ___
+- [ ] No clipping when listened back.
 
-## Phụ đề
+## Subtitles
 
-- [ ] SRT qua validator (`validate_srt.py`), mã thoát: ___
-- [ ] Nghe thử vài câu: chữ hiện đúng lúc tiếng vang, đúng chính tả theo kịch bản.
-- [ ] Chỉ một lớp phụ đề duy nhất trong mọi frame đã xem.
+- [ ] SRT passes the validator (`validate_srt.py`), exit code: ___
+- [ ] Spot-listened: text appears exactly as spoken, spelled per the script.
+- [ ] Exactly one subtitle layer in every reviewed frame.
 
-## File xuất
+## Exported file
 
-- [ ] ffprobe: phân giải ___ x ___, fps ___, thời lượng ___ giây, đủ các luồng hình/tiếng/phụ đề.
-- [ ] Codec đúng brief (ví dụ H.264 + AAC trong MP4).
-- [ ] Dung lượng file: ___ MB.
+- [ ] ffprobe: resolution ___ x ___, fps ___, duration ___ seconds, all wanted video/audio/subtitle streams present.
+- [ ] Codec matches the brief (for example H.264 + AAC in MP4).
+- [ ] File size: ___ MB.
 
-## Kết luận
+## Conclusion
 
-- [ ] ĐẠT — đủ bằng chứng kèm theo.
-- [ ] CHƯA ĐẠT — lý do và việc sửa tiếp: ___
+- [ ] PASS — complete evidence attached.
+- [ ] NOT YET — reason and next fix: ___

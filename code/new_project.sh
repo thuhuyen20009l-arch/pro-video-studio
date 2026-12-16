@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Tao khung thu muc chuan cho mot du an video moi.
-# Dung: bash code/new_project.sh ten-du-an [thu-muc-cha]
+# Create the standard folder skeleton for a new video project.
+# Usage: bash code/new_project.sh project-name [parent-folder]
 set -euo pipefail
 
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
-  echo "Dung: bash code/new_project.sh ten-du-an [thu-muc-cha]" >&2
+  echo "Usage: bash code/new_project.sh project-name [parent-folder]" >&2
   exit 2
 fi
 
@@ -16,13 +16,13 @@ TEMPLATES_DIR="$SCRIPT_DIR/../templates"
 
 case "$NAME" in
   *"/"*|*\\*|"")
-    echo "LOI: ten du an khong duoc chua dau / hoac de trong." >&2
+    echo "ERROR: project name must not contain / or be empty." >&2
     exit 2
     ;;
 esac
 
 if [ -e "$TARGET" ]; then
-  echo "LOI: $TARGET da ton tai, tu choi ghi de. Hay dung ten khac." >&2
+  echo "ERROR: $TARGET already exists; refusing to overwrite. Use another name." >&2
   exit 1
 fi
 
@@ -44,12 +44,12 @@ copy_if_present() {
   if [ -f "$src" ]; then cp "$src" "$dst"; echo "  + $dst"; fi
 }
 
-echo "Da tao khung du an: $TARGET"
+echo "Created project skeleton: $TARGET"
 copy_if_present "$TEMPLATES_DIR/brief.md" "$TARGET/00_brief/brief.md"
 copy_if_present "$TEMPLATES_DIR/script.md" "$TARGET/01_script/script.md"
 copy_if_present "$TEMPLATES_DIR/shot-list.csv" "$TARGET/02_storyboard/shot-list.csv"
 copy_if_present "$TEMPLATES_DIR/qa-checklist.md" "$TARGET/07_qa/qa-checklist.md"
 
 echo ""
-echo "Cau truc:"
+echo "Structure:"
 find "$TARGET" | sort

@@ -1,20 +1,20 @@
-## PR này sửa gì?
+## What does this PR fix?
 
-<!-- 1-3 câu: vấn đề và thay đổi chính. -->
+<!-- 1-3 sentences: the problem and the main change. -->
 
-## Loại thay đổi
+## Change type
 
-- [ ] Sửa nội dung/lỗi trong bài học
-- [ ] Sửa script kèm test
-- [ ] Thêm bằng chứng kiểm chứng cho ví dụ
-- [ ] Hạ tầng repo (CI, mẫu, tài liệu đóng góp)
+- [ ] Lesson content/correction
+- [ ] Script fix with tests
+- [ ] Verification evidence for an example
+- [ ] Repository infrastructure (CI, templates, contributing docs)
 
-## Kiểm chứng đã chạy
+## Verification run
 
-- [ ] `bash scripts/run_tests.sh` đạt toàn bộ (dán số test đạt ở dưới nếu có)
-- [ ] Nếu đổi hành vi validator: có test mới cho ca biên đó
-- [ ] Không có secret, email, số điện thoại hay đường dẫn máy riêng trong diff
+- [ ] `bash scripts/run_tests.sh` passes in full (paste the test count below if any)
+- [ ] If validator behavior changed: a new test covers that edge case
+- [ ] No secrets, email addresses, phone numbers, or private machine paths in the diff
 
-## Bằng chứng / liên kết liên quan
+## Evidence / related links
 
-<!-- ffprobe rút gọn, số đo loudness, ảnh frame QA, hoặc link issue liên quan. Không dán log máy riêng. -->
+<!-- Trimmed ffprobe output, loudness numbers, QA frame images, or a related issue link. No private machine logs. -->

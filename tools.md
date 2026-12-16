@@ -1,18 +1,18 @@
-# Ma trận công cụ theo khâu
+# Tool matrix by stage
 
-| Khâu | Công cụ | Chạy nhẹ trên máy yếu? | Cần GPU/API ngoài? | Ghi chú kiểm chứng |
+| Stage | Tool | Runs lightly on a weak machine? | Needs external GPU/API? | Verification note |
 |---|---|---|---|---|
-| Hậu kỳ lõi: ghép, chuẩn âm lượng, phụ đề, xuất bản | FFmpeg | Có | Không | Đã kiểm chứng trong repo bằng ví dụ `examples/mini-film` và script `code/postprocess.sh` |
-| Kiểm tra file phụ đề SRT | Python 3 thuần (validator trong `code/`) | Có | Không | Đã kiểm chứng bằng `code/test_validate_srt.py` |
-| Tạo khung thư mục dự án | Bash + templates | Có | Không | Script `code/new_project.sh` dùng được ngay |
-| Cảnh 3D, vật thể, camera ảo | Blender, Three.js | Tùy mức độ | Không bắt buộc; render nặng cần máy mạnh/GPU | Repo trình bày nguyên tắc dựng cảnh ở bài 05; việc cài và render sâu tùy máy, không nằm trong phần lõi đã kiểm chứng |
-| Dựng timeline bằng code | HyperFrames, Remotion | Tùy dự án | Không bắt buộc | Repo trình bày nguyên tắc ở bài 06 để áp dụng cả khi dùng phần mềm dựng thường; cài đặt theo tài liệu chính thức của từng công cụ |
-| Phụ đề tự động từ tiếng | Whisper | Bản mô hình nhỏ chạy được trên CPU; mô hình lớn cần máy mạnh | Không bắt buộc (chạy cục bộ được) | Bài 08 dạy quy trình Whisper rồi đối chiếu kịch bản; không có bản phụ đề nào được tin mặc định |
-| Tải nội dung về phân tích | yt-dlp | Có | Không | Chỉ dùng cho nội dung được phép tải; tải mẫu công khai không cấp quyền dùng lại thương mại |
-| Generator video AI nặng | Model tạo chuyển động/nhân vật bằng AI | Không, trừ bản rất nhẹ | Thường cần GPU riêng hoặc API trả phí | Tùy chọn ở giai đoạn nâng cao; không phải điều kiện tiên quyết của quy trình trong repo |
+| Core post-production: assembly, loudness, subtitles, export | FFmpeg | Yes | No | Verified in this repository with the `examples/mini-film` example and the `code/postprocess.sh` script |
+| SRT subtitle checking | Pure Python 3 (validator in `code/`) | Yes | No | Verified with `code/test_validate_srt.py` |
+| Project folder skeleton | Bash + templates | Yes | No | The `code/new_project.sh` script works out of the box |
+| 3D scenes, objects, virtual camera | Blender, Three.js | Depends on level | Not mandatory; heavy rendering needs a strong machine/GPU | This repository presents scene-building principles in Lesson 05; deep installation and rendering depend on your machine and are not part of the verified core |
+| Code-built timelines | HyperFrames, Remotion | Depends on the project | Not mandatory | This repository presents principles in Lesson 06 so they also apply with conventional editing software; install per each tool's official documentation |
+| Automatic subtitles from speech | Whisper | Small models run on CPU; large models need a strong machine | Not mandatory (can run locally) | Lesson 08 teaches the Whisper-then-script-check process; no subtitle draft is trusted by default |
+| Downloading content for analysis | yt-dlp | Yes | No | Only for content you are allowed to download; downloading a public sample grants no commercial reuse rights |
+| Heavy AI video generators | AI motion/character generation models | No, except very light ones | Usually need a separate GPU or paid API | Optional at an advanced stage; not a prerequisite of this repository's workflow |
 
-## Cách đọc bảng này
+## How to read this table
 
-- Cột "Đã kiểm chứng trong repo" chỉ khẳng định những gì đã chạy thật tại chỗ: FFmpeg hậu kỳ, validator Python và ví dụ mini-film.
-- Với Blender/Three.js, HyperFrames/Remotion, Whisper: repo dạy vị trí của chúng trong quy trình và cách kiểm chứng đầu ra; kết quả trên máy của bạn phụ thuộc cài đặt và phần cứng.
-- Không công cụ nào trong bảng tự nó làm video "hay". Chất lượng đến từ quy trình: brief đúng, cảnh có chuyển động thật, tiếng đo được, phụ đề một lớp, và vòng QA xem frame trước khi giao.
+- The "verified in this repository" column only asserts what was actually run here: FFmpeg post-production, the Python validator, and the mini-film example.
+- For Blender/Three.js, HyperFrames/Remotion, and Whisper, this repository teaches their place in the workflow and how to verify their output; results on your machine depend on your installation and hardware.
+- No tool in the table makes a video "good" by itself. Quality comes from the workflow: a correct brief, scenes with real motion, measurable audio, a single subtitle layer, and a frame-review QA loop before delivery.

@@ -1,58 +1,59 @@
-# Bằng chứng đã kiểm chứng của ví dụ mini-film
+# Verified evidence for the mini-film example
 
-Trang này tách bạch hai loại nội dung trong repo: **phần đã chạy thật và đo được** ở ví dụ này, và **phần chỉ dạy ở mức nguyên tắc** cho những lần học viên tự làm tiếp. Số đo dưới đây được đo lại từ chính file `sample.mp4` trong thư mục này bằng các lệnh ghi rõ bên dưới; máy của bạn có thể cho số lệch nhẹ tuỳ phiên bản FFmpeg.
+This page separates two kinds of content in the repository: **what was actually run and measured** in this example, and **what is taught at principle level** for learners to do next. The numbers below were re-measured from `sample.mp4` in this folder with the commands listed; your machine may differ slightly depending on FFmpeg version.
 
-## Đã kiểm chứng (chạy thật trên file mẫu của repo)
+## Verified (actually run on the repository's sample file)
 
-### Thông số file — `ffprobe`
+### File parameters — `ffprobe`
 
-Lệnh: `ffprobe -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,duration -show_entries format=duration,size examples/mini-film/sample.mp4`
+Command: `ffprobe -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,duration -show_entries stream_tags=language -show_entries format=duration,size examples/mini-film/sample.mp4`
 
-| Hạng mục | Kết quả đo |
+| Item | Measured result |
 |---|---|
-| Video | H.264, 720×1280, 30 fps, dài 6,000 giây |
-| Tiếng | AAC, dài 6,014 giây |
-| Phụ đề | mov_text (một luồng phụ đề trong file xuất) |
-| Dung lượng file | 159.520 byte |
+| Video | H.264, 720x1280, 30 fps, 6.000 seconds |
+| Audio | AAC, 6.014 seconds |
+| Subtitles | mov_text, one subtitle stream, language tag `eng` |
+| File size | 159,400 bytes |
 
-### Âm lượng — loudnorm và volumedetect
+### Loudness — loudnorm and volumedetect
 
-Lệnh đo loudnorm: `ffmpeg -i examples/mini-film/sample.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -`
+Loudnorm measure command: `ffmpeg -i examples/mini-film/sample.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -`
 
-- `input_i`: **−13,96 LUFS** (đích của repo cho video ngắn là −14 LUFS)
-- `input_tp`: **−4,87 dB** (đỉnh thật, không chạm 0 dB nên không clipping)
-- `volumedetect`: mean_volume −13,3 dB, max_volume −4,9 dB
+- `input_i`: **-13.96 LUFS** (this repository's target for short video is -14 LUFS)
+- `input_tp`: **-4.87 dB** (true peak, never reaches 0 dB, so no clipping)
+- `volumedetect`: mean_volume -13.3 dB, max_volume -4.9 dB
 
-### Phụ đề — validator
+### Subtitles — validator
 
-Lệnh: `python3 code/validate_srt.py examples/mini-film/subtitles.srt`
+Command: `python3 code/validate_srt.py examples/mini-film/subtitles.srt`
 
-- Kết quả: **ĐẠT — 3 khối, 0 cảnh báo**, mã thoát 0.
-- Toàn bộ test tự động của validator: 12/12 đạt (`python3 code/test_validate_srt.py`), gồm các ca biên phút/giây vượt 59, giờ ba chữ số, thiếu mũi tên, kết thúc trùng bắt đầu.
+- Result: **PASS - 3 cues, 0 warnings**, exit code 0.
+- Extracting the subtitle stream back out of `sample.mp4` returns the same three English lines.
+- Full automatic validator suite: 12/12 pass (`python3 code/test_validate_srt.py`), including edge cases for minutes/seconds above 59, three-digit hours, a missing time arrow, and end time equal to start time.
 
-### Hình ảnh — ba frame QA tự xem
+### Picture — three QA frames reviewed by eye
 
-Ba frame trích từ `sample.mp4` ở các mốc 0,5s / 3s / 5,5s, ghép trong [`qa_contact_sheet.jpg`](qa_contact_sheet.jpg):
+Three frames extracted from `sample.mp4` at 0.5s / 3s / 5.5s, combined in [`qa_contact_sheet.jpg`](qa_contact_sheet.jpg):
 
-![Contact sheet ba frame QA: hộp cam ở trái (0,5 giây), giữa (3 giây) rồi phải (5,5 giây); tiêu đề và đồng hồ thời gian không bị cắt](qa_contact_sheet.jpg)
+![Three-frame QA contact sheet: orange box at left (0.5 seconds), center (3 seconds), then right (5.5 seconds); MINI FILM STUDIO title and timecode uncut](qa_contact_sheet.jpg)
 
-Tự xem ảnh và đối chiếu: hộp cam phải ở ba vị trí **trái → giữa → phải** theo thời gian (chuyển động có chủ đích để kiểm khung hình và mốc thời gian — đây là clip test tự sinh cho bài học QA, không phải phim mẫu thành phẩm); tiêu đề "XUONG PHIM MINI" và đồng hồ thời gian không tràn/cắt khung.
+Reviewed directly against the image: the box sits at **left, then center, then right** over time (deliberate motion for checking framing and timing — this is a self-generated QA test clip, not a finished sample film); the "MINI FILM STUDIO" title and the timecode do not overflow or get cut.
 
-### Cách chạy lại toàn bộ
+### Re-running everything
 
 ```bash
 bash scripts/run_tests.sh
 ```
 
-Lệnh này chạy test validator, kiểm cú pháp mọi script shell, validator trên phụ đề mẫu và ffprobe trên `sample.mp4`. CI trên GitHub chạy đúng lệnh này cho mọi push/pull request.
+This command runs the validator tests, syntax-checks every shell script, validates the sample subtitles, and ffprobes `sample.mp4`. GitHub Actions (CI) runs exactly this command on every push/pull request.
 
-## Chỉ ở mức nguyên tắc (chưa chạy sâu trong repo)
+## Principle level only (not deeply run in this repository)
 
-Các công cụ dưới đây được dạy về vị trí trong quy trình và nguyên tắc dùng trong `docs/` và `tools.md`. Repo **không** tuyên bố đã chạy chúng trên máy yếu này:
+The tools below are taught for their place in the workflow and their usage principles in `docs/` and `tools.md`. This repository does **not** claim to have run them deeply on this weak machine:
 
-- Blender, Three.js — dựng cảnh/chuyển động 3D (bài 05 trình bày nguyên tắc camera, ánh sáng, chuyển động).
-- HyperFrames, Remotion — dựng video bằng code ở mức khung làm việc.
-- Whisper — nhận diện tiếng thành phụ đề; file `.srt` mẫu trong ví dụ này được viết tay để kiểm chứng tất định, không phải đầu ra của Whisper.
-- yt-dlp và các generator video AI nặng — cần cài đặt riêng; generator nặng thường cần GPU hoặc API trả phí của người học.
+- Blender, Three.js — 3D scene/motion building (Lesson 05 presents camera, light, and motion principles).
+- HyperFrames, Remotion — code-built video at framework level.
+- Whisper — speech-to-subtitle recognition; the sample `.srt` in this example is hand-written for deterministic testing, not Whisper output.
+- yt-dlp and heavy AI video generators — separate installation required; heavy generators usually need the learner's own GPU or paid API.
 
-Muốn dùng sâu công cụ nào, hãy cài theo tài liệu chính thức của công cụ đó, chạy thử bằng chứng riêng rồi mới coi là "đã kiểm chứng" trên máy của bạn.
+To use any of these deeply, install it per its official documentation, run your own evidence, and only then call it "verified" on your machine.

@@ -1,165 +1,149 @@
-# Tự dựng video như một xưởng phim chuyên nghiệp
+# Make video like a professional film studio
 
-[![10 bài học](https://img.shields.io/badge/10_bài_học-FFmpeg_%2B_Python-2563eb)](docs/01-brief-va-mau-tham-khao.md) [![Không cần GPU](https://img.shields.io/badge/GPU-không_cần-16a34a)](#cần-gì-để-bắt-đầu) [![License MIT](https://img.shields.io/github/license/thuhuyen20009l-arch/pro-video-studio)](#giấy-phép)
+[![10 lessons](https://img.shields.io/badge/10_lessons-FFmpeg_%2B_Python-2563eb)](docs/01-brief-and-reference-samples.md) [![No GPU needed](https://img.shields.io/badge/GPU-no_need-16a34a)](#what-you-need-to-start) [![MIT License](https://img.shields.io/github/license/thuhuyen20009l-arch/pro-video-studio)](#license)
 [![CI](https://github.com/thuhuyen20009l-arch/pro-video-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thuhuyen20009l-arch/pro-video-studio/actions/workflows/ci.yml)
 
-![Ảnh bìa repo: ba khung hình clip mẫu dọc theo thời gian](assets/cover.jpg)
+![Repository cover: three frames of the vertical sample clip over time](assets/cover.jpg)
 
-Clip mẫu trong repo (file `examples/mini-film/sample.mp4`) là clip test tự sinh để học quy trình hậu kỳ và QA; hộp cam di chuyển trái → giữa → phải là chuyển động có chủ đích để kiểm khung hình và mốc thời gian, không phải phim mẫu thành phẩm.
+The sample clip in this repository (`examples/mini-film/sample.mp4`) is a self-generated test clip for learning post-production and QA. The orange box moving left, center, then right is deliberate motion for checking framing and timing — it is not a finished sample film.
 
-## English summary
+This repository teaches how to make a video from start to finish the way a small film studio works: a clear brief, a script, a storyboard and shot list, scene building, timeline assembly, audio processing, subtitles, publishing, and a self-review quality-assurance (QA) pass before delivery.
 
-**Pro Video Studio** is a Vietnamese-language, step-by-step course for making a video from start to finish the way a small film studio works: write a brief, script, storyboard and shot list, gather assets with clear usage rights, build scenes, assemble a timeline, clean up audio, time subtitles, export, and run a measurable QA pass before publishing. It is written for beginners making vertical short videos or horizontal YouTube videos, and for creators whose videos keep failing on basics such as static-looking frames, unnatural narration, double subtitle layers, or text overflowing the frame.
+Every lesson comes with measurable pass/fail criteria. This repository does not promise to turn a beginner into a director in one sitting, and it does not promise that every AI tool runs on a weak machine. The core uses lightweight FFmpeg and Python — no GPU required.
 
-The course has 10 lessons in [`docs/`](docs/) (01 brief → 02 script → 03 storyboard/shot list → 04 pre-production/assets → 05 building scenes with code → 06 timeline → 07 audio → 08 subtitles → 09 colour/export → 10 QA and metrics), plus exercises with pass/fail criteria in [`exercises.md`](exercises.md). The tested core needs only FFmpeg and Python 3 — no GPU and no paid services — and includes a subtitle validator ([`code/validate_srt.py`](code/validate_srt.py)) and a post-processing script ([`code/postprocess.sh`](code/postprocess.sh)).
+## What you will be able to do
 
-Try the built-in example in a few minutes:
+- Write a brief, script, storyboard, and shot list for a real video — without starting the edit before the requirements are settled.
+- Build scenes with real motion, assemble a seamless timeline, and explain why a scene counts as "pass" or "not yet" using measurable criteria.
+- Normalize loudness to a measured level (the repository uses a −14 LUFS target for short videos), time subtitles correctly with an automatic validator, and export files whose parameters are verified with `ffprobe`.
+- Run a three-frame QA pass (start/middle/end) before publishing, and read post-publish metrics to fix one variable at a time for the next video.
 
-```bash
-bash examples/mini-film/make_test_clip.sh
-python3 code/validate_srt.py examples/mini-film/subtitles.srt
-```
+**Core study time:** reading the 10 lessons takes about 1–2 hours (the lessons total about 5,200 words, excluding exercises); doing the exercises and running the real example takes a few more short sessions. This is an estimate based on lesson volume — real pace depends on the reader. The minimum tools are FFmpeg and Python 3; no GPU is needed (see "What you need to start" below).
 
-Honest limits: the example clip is a self-generated QA test clip (720×1280, 30 fps), not a finished film. Tools such as Blender, Three.js, HyperFrames, Remotion and Whisper are taught at workflow/principle level in the lessons and [`tools.md`](tools.md); they were not deeply run as part of this repository. Heavy AI video generators still need separate GPU/API capacity. The lessons below are in Vietnamese.
+## Who this is for
 
+- Beginners who want to make vertical short videos for social media or horizontal videos for YouTube.
+- Creators who can already do a basic edit but whose videos keep hitting the same faults: still frames that look like photos, slow or distorted narration, doubled subtitle layers, text overflowing the frame, subjects blocked by objects.
+- People who want to build video with code (FFmpeg, code-based timelines) instead of only dragging clips by hand.
 
-Repo này dạy quy trình làm một video từ đầu tới cuối theo cách làm việc của một xưởng phim nhỏ: có brief rõ ràng, kịch bản, storyboard, shot-list, dựng cảnh, dựng timeline, xử lý tiếng, phụ đề, xuất bản và vòng kiểm tra chất lượng (QA) tự xem lại trước khi giao.
+## What you need to start
 
-Mọi bài học đều đi kèm tiêu chí "đạt hay chưa đạt" đo được. Repo không hứa biến người mới thành đạo diễn lớn sau một buổi, và không hứa mọi công cụ AI đều chạy trên máy yếu. Phần lõi dùng FFmpeg và Python nhẹ, không cần GPU.
+The core of this repository only needs:
 
-## Học xong bạn làm được gì?
+- A computer with a few hundred MB of free space for test clips.
+- [FFmpeg](https://ffmpeg.org/download.html) — the core tool for post-production, loudness normalization, subtitle muxing, and export. Lightweight, no GPU needed.
+- Python 3 — used by the subtitle validator in `code/`. No external libraries required.
 
-- Tự viết brief, kịch bản, storyboard và shot-list cho một video thật — không bắt đầu dựng khi chưa chốt yêu cầu.
-- Dựng cảnh có chuyển động thật, ghép timeline liền mạch, và biết vì sao một cảnh bị coi là "đạt" hay "chưa đạt" bằng tiêu chí đo được.
-- Chuẩn hoá âm lượng về mức đo được (repo dùng đích −14 LUFS cho video ngắn), làm phụ đề đúng mốc qua validator tự động, và xuất file đúng thông số kiểm bằng `ffprobe`.
-- Tự chạy vòng QA ba frame (đầu/giữa/cuối) trước khi đăng, và đọc số liệu sau đăng để sửa đúng một biến số cho video kế tiếp.
+Optional tools such as Blender, Three.js, HyperFrames, Remotion, and Whisper appear in the lessons and in `tools.md`. They are not prerequisites: learn the core first, then add tools once the workflow makes sense.
 
-**Thời gian học phần lõi:** đọc 10 bài khoảng 1–2 giờ (tổng các bài khoảng 4.200 từ, chưa tính thời gian làm bài tập); làm bài tập và chạy ví dụ thật tính thêm vài buổi ngắn. Đây là ước lượng theo dung lượng bài — tốc độ thật tuỳ mỗi người. Máy tối thiểu chỉ cần FFmpeg và Python 3, không cần GPU (xem mục "Cần gì để bắt đầu?" ở dưới).
+## Learning roadmap, in order
 
-## Ai học được?
-
-- Người mới muốn làm video ngắn dọc cho mạng xã hội hoặc video ngang cho YouTube.
-- Creator đã biết dựng cơ bản nhưng video vẫn hay bị lỗi: hình tĩnh như ảnh, giọng đọc chậm hoặc rè, phụ đề chồng lớp, chữ tràn khung, nhân vật bị che khuất.
-- Người muốn tự dựng video bằng code (FFmpeg, timeline dạng code) thay vì chỉ kéo thả thủ công.
-
-## Cần gì để bắt đầu?
-
-Phần lõi của repo chỉ cần:
-
-- Máy tính còn trống vài trăm MB để chứa clip thử.
-- [FFmpeg](https://ffmpeg.org/download.html) — công cụ lõi cho hậu kỳ, chuẩn hóa âm lượng, ghép phụ đề và xuất bản. Chạy nhẹ, không cần GPU.
-- Python 3 — dùng cho validator phụ đề trong `code/`. Không cần thư viện ngoài.
-
-Các công cụ tùy chọn như Blender, Three.js, HyperFrames, Remotion hay Whisper được nhắc trong giáo trình và `tools.md`. Chúng không phải điều kiện tiên quyết: học xong phần lõi trước, thêm công cụ sau khi đã hiểu quy trình.
-
-## Lộ trình học theo thứ tự
-
-| Bài | Chủ đề | Học xong làm được gì |
+| Lesson | Topic | What you will be able to do |
 |---|---|---|
-| [01](docs/01-brief-va-mau-tham-khao.md) | Brief và mẫu tham khảo | Viết được yêu cầu gọn trong một trang, phân tích mẫu hợp pháp mà không sao chép |
-| [02](docs/02-kich-ban.md) | Kịch bản | Viết lời đọc theo nhịp nói tự nhiên, ước lượng thời lượng |
-| [03](docs/03-storyboard-shot-list.md) | Storyboard và shot-list | Vẽ được từng cảnh, biết cảnh nào quay/dựng ra sao |
-| [04](docs/04-tien-ky-tai-san-va-quyen.md) | Tiền kỳ: tài sản và quyền dùng | Gom đủ hình, tiếng, nhạc, font và biết quyền dùng của từng thứ |
-| [05](docs/05-dung-canh-bang-code.md) | Dựng cảnh bằng code | Đặt camera, ánh sáng, chuyển động có nhịp chuẩn bị–tới đích, khung hình không bị chắn |
-| [06](docs/06-dung-timeline.md) | Dựng timeline | Xếp cảnh, chữ và tiếng thành một dòng thời gian có thứ tự |
-| [07](docs/07-am-thanh.md) | Âm thanh | Giọng đọc tự nhiên, nhạc nền không át tiếng, loudness đo được, không clipping |
-| [08](docs/08-phu-de.md) | Phụ đề | Phụ đề đúng mốc thời gian, một lớp duy nhất, đối chiếu với kịch bản |
-| [09](docs/09-mau-va-xuat-ban.md) | Màu và xuất bản | Chọn đúng fps, độ phân giải dọc/ngang, codec; kiểm bằng ffprobe |
-| [10](docs/10-qa-va-hoc-tu-so-lieu.md) | QA và học từ số liệu | Tự xem frame đầu/giữa/cuối, sửa lỗi, rút kinh nghiệm từ lượt đăng trước |
+| [01](docs/01-brief-and-reference-samples.md) | Brief and reference samples | Write a one-page brief and analyze a reference legally, without copying it |
+| [02](docs/02-script.md) | Script | Write narration at a natural speaking pace and estimate duration |
+| [03](docs/03-storyboard-shot-list.md) | Storyboard and shot list | Draw every scene and know how each one will be built |
+| [04](docs/04-pre-production-assets-and-rights.md) | Pre-production: assets and rights | Gather image, sound, music, and fonts, and know the usage rights of each |
+| [05](docs/05-building-scenes-with-code.md) | Building scenes with code | Place camera, light, and motion with a prepare-to-target rhythm; keep the frame unobstructed |
+| [06](docs/06-timeline-editing.md) | Timeline editing | Assemble scenes, text, and sound into one ordered timeline |
+| [07](docs/07-audio.md) | Audio | Natural narration, background music below the voice, measurable loudness, no clipping |
+| [08](docs/08-subtitles.md) | Subtitles | Subtitles at the right timestamps, exactly one layer, checked against the script |
+| [09](docs/09-color-and-export.md) | Color and export | Choose the right fps, vertical/horizontal resolution, and codec; verify with ffprobe |
+| [10](docs/10-qa-and-learning-from-metrics.md) | QA and learning from metrics | Review the first/middle/last frames yourself, fix faults, learn from the previous publish |
 
-Đọc bài theo thứ tự 01 → 10. Mỗi bài ở thư mục `docs/`. Bài tập kèm tiêu chí đạt nằm ở `exercises.md`.
+Read the lessons in order 01 → 10. Each lesson lives in `docs/`. Exercises with pass criteria are in `exercises.md`.
 
-Quy trình tổng thể của repo (mỗi mũi tên là một khâu phải có đầu ra trước khi sang khâu sau):
+The overall workflow of this repository (each arrow is a stage that must produce its output before the next stage starts):
 
 ```mermaid
 flowchart LR
-    A["01 Brief"] --> B["02 Kịch bản"]
-    B --> C["03 Storyboard + shot-list"]
-    C --> D["04 Tiền kỳ: tài sản + quyền dùng"]
-    D --> E["05 Dựng cảnh bằng code"]
+    A["01 Brief"] --> B["02 Script"]
+    B --> C["03 Storyboard + shot list"]
+    C --> D["04 Pre-production: assets + rights"]
+    D --> E["05 Build scenes with code"]
     E --> F["06 Timeline"]
-    F --> G["07 Âm thanh: loudnorm"]
-    G --> H["08 Phụ đề: một lớp, đúng mốc"]
-    H --> I["09 Xuất bản + ffprobe"]
-    I --> J["10 QA ba frame"]
-    J -->|"đạt"| K["Đăng video"]
-    J -->|"chưa đạt"| E
+    F --> G["07 Audio: loudnorm"]
+    G --> H["08 Subtitles: one layer, right timestamps"]
+    H --> I["09 Export + ffprobe"]
+    I --> J["10 QA: three frames"]
+    J -->|"pass"| K["Publish video"]
+    J -->|"not yet"| E
 ```
 
-## Chạy ví dụ đầu tiên trong vài phút
+## Run the first example in a few minutes
 
-Ví dụ `examples/mini-film/` tự sinh một clip test dọc 720×1280, 6 giây, bằng nguồn hợp pháp (hình và tiếng đều do máy tự tạo), rồi chạy trọn vòng hậu kỳ:
+The `examples/mini-film/` example generates a 720×1280 vertical test clip, 6 seconds long, from fully legal sources (image and sound are both machine-generated), then runs the full post-production loop:
 
 ```bash
-# 1. Tạo clip test tự sinh
+# 1. Create the self-generated test clip
 bash examples/mini-film/make_test_clip.sh
 
-# 2. Kiểm tra file phụ đề mẫu
+# 2. Check the sample subtitle file
 python3 code/validate_srt.py examples/mini-film/subtitles.srt
 
-# 3. Chuẩn hóa âm lượng + ghép phụ đề + in báo cáo ffprobe
+# 3. Normalize loudness + mux subtitles + print the ffprobe report
 bash code/postprocess.sh \
   examples/mini-film/out/clip_raw.mp4 \
   examples/mini-film/out/clip_final.mp4 \
   examples/mini-film/subtitles.srt
 
-# 4. Trích frame để tự xem ở ba mốc
+# 4. Extract frames to review at three timestamps
 mkdir -p examples/mini-film/out/qa
 for t in 0.5 3 5.5; do
   ffmpeg -y -ss $t -i examples/mini-film/out/clip_final.mp4 -frames:v 1 examples/mini-film/out/qa/frame_$t.png
 done
 ```
 
-Mở ba ảnh vừa trích và tự trả lời: chữ có tràn khung không? Phụ đề có một lớp duy nhất không? Tâm điểm có bị che không? Trả lời được cả ba mới tính là đạt bài đầu.
+Open the three extracted images and answer honestly: does any text overflow the frame? Is there exactly one subtitle layer? Is the subject ever blocked? Only when all three answers are correct does the first lesson count as passed.
 
-Muốn tạo khung thư mục cho một dự án phim mới:
+To create the folder skeleton for a new film project:
 
 ```bash
-bash code/new_project.sh ten-du-an
+bash code/new_project.sh my-project
 ```
 
-## Tiêu chí học xong một bài
+## How to know a lesson is finished
 
-- Làm được sản phẩm của bài đó mà không nhìn lời giải mẫu.
-- Đo được bằng số hoặc bằng mắt đã kiểm: thời lượng, fps, độ phân giải, mức âm lượng, mốc phụ đề, frame trích xem.
-- Nói được phần nào mình chưa kiểm chứng được trên máy của mình. Đây là thói quen quan trọng nhất của xưởng phim: không báo "đã xong" khi chưa có bằng chứng.
+- You can produce that lesson's deliverable without looking at a sample solution.
+- You can measure it with numbers or with frames you have actually inspected: duration, fps, resolution, loudness, subtitle timestamps, extracted frames.
+- You can say which parts you have not yet verified on your own machine. This is the most important habit of a film studio: never report "done" without evidence.
 
-## Giới hạn trung thực
+## Honest limits
 
-- Phần lõi FFmpeg/Python trong repo chạy nhẹ trên máy yếu, không cần GPU. Các ví dụ đóng gói đã được chạy thử và kiểm bằng ffprobe cùng validator phụ đề trong lượt tạo repo.
-- Generator video AI nặng (tạo chuyển động giống người thật bằng model lớn) thường cần GPU riêng hoặc API trả phí. Repo này dạy quy trình để dùng chúng đúng chỗ khi có điều kiện, chứ không thay thế phần cứng đó.
-- Blender/Three.js, HyperFrames/Remotion và Whisper được trình bày nguyên tắc và vị trí trong quy trình. Muốn dùng sâu cần cài đặt riêng theo tài liệu chính thức của từng công cụ; repo ghi rõ công cụ nào đã kiểm chứng tại chỗ và công cụ nào chưa.
-- Chỉ tải nội dung khi được phép tải, chỉ dùng nhạc, hình, tiếng và font có quyền dùng. Chi tiết ở bài 04 và `tools.md`.
+- The FFmpeg/Python core in this repository runs lightly on weak machines, with no GPU. The packaged examples were run and checked with ffprobe and the subtitle validator when the repository was created.
+- Heavy AI video generators (large models that create human-like motion) usually need a separate GPU or a paid API. This repository teaches the workflow for putting them in the right place when that capacity exists; it does not replace that hardware.
+- Blender/Three.js, HyperFrames/Remotion, and Whisper are presented at principle/workflow level, with their place in the process. Using them deeply requires separate installation per each tool's official documentation; the repository states clearly which tools were verified locally and which were not.
+- Only download content you are allowed to download, and only use music, images, sound, and fonts you have the rights to use. Details are in Lesson 04 and `tools.md`.
 
-## Cấu trúc repo
+## Repository structure
 
 ```text
-docs/          10 bài học theo quy trình xưởng phim
-templates/     brief, kịch bản, shot-list và checklist QA dùng ngay
-code/          script hậu kỳ FFmpeg, validator SRT, script tạo khung dự án
-examples/      mini-film: ví dụ trọn vòng từ kịch bản tới file xuất
-exercises.md   bài tập từng chặng kèm tiêu chí đạt
-tools.md       ma trận công cụ theo khâu, máy yếu hay cần GPU/API
-LICENSE        giấy phép MIT cho toàn bộ repo
-assets/          ảnh bìa dùng ở đầu README và khi chia sẻ repo
-scripts/         run_tests.sh — một lệnh chạy toàn bộ kiểm tra nhẹ
-.github/         CI, mẫu issue và mẫu pull request
-CONTRIBUTING.md  cách đóng góp và chạy kiểm tra
-CHANGELOG.md     lịch sử thay đổi theo bản phát hành
+docs/          10 lessons following the film-studio workflow
+templates/     brief, script, shot list, and QA checklist, ready to use
+code/          FFmpeg post-production script, SRT validator, project-skeleton script
+examples/      mini-film: a full-loop example from script to exported file
+exercises.md   stage-by-stage exercises with pass criteria
+tools.md       tool matrix by stage: light machine vs GPU/API needs
+LICENSE        MIT license for the whole repository
+assets/        cover image used at the top of the README and when sharing
+scripts/       run_tests.sh — one command runs every lightweight check
+.github/       CI, issue templates, and pull request template
+CONTRIBUTING.md  how to contribute and run the checks
+CHANGELOG.md   change history by release
 ```
 
-## Chia sẻ repo này
+## Sharing this repository
 
-Repo được viết để người khác học được mà không cần gặp tác giả: cứ gửi link repo cho người đang tập làm video, chỉ họ tới mục "Chạy ví dụ đầu tiên trong vài phút" là chạy được bài đầu. Nếu repo giúp ích, hãy star để đánh dấu đã học và fork khi muốn sửa thành phiên bản của riêng mình.
+This repository is written so that someone can learn from it without meeting the author: send the repository link to anyone learning to make video, and point them to "Run the first example in a few minutes" — they can run the first lesson right away. If it helps, star it to mark that you studied it, and fork it when you want to adapt your own version.
 
-Một câu giới thiệu copy được:
+A copyable one-liner:
 
-> Repo tiếng Việt dạy dựng video như một xưởng phim nhỏ: brief, kịch bản, storyboard, dựng cảnh bằng code, tiếng, phụ đề, xuất bản và QA đo được bằng FFmpeg/Python nhẹ, không cần GPU cho phần lõi.
+> Pro Video Studio is a free step-by-step course for making video like a small film studio: brief, script, storyboard, building scenes with code, audio, subtitles, export, and measurable QA with lightweight FFmpeg + Python — no GPU needed for the core.
 
-Hãy chia sẻ ở nơi được phép giới thiệu repo học tập và chỉ chia sẻ khi bạn thật sự thấy repo hữu ích; đừng đăng lặp nhiều nơi cùng một nội dung. Người học có kết quả thật từ bài tập mới là cách repo lan truyền bền nhất.
+Share it only where learning repositories may be recommended, and only if you genuinely found it useful; do not repost the same content in many places. Learners producing real results from the exercises are the most durable way this repository spreads.
 
-## Giấy phép
+## License
 
-Bằng chứng đã kiểm chứng của ví dụ đầu tiên nằm ở [`examples/mini-film/EVIDENCE.md`](examples/mini-film/EVIDENCE.md). Muốn đóng góp hoặc báo lỗi, xem [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Verified evidence for the first example is in [`examples/mini-film/EVIDENCE.md`](examples/mini-film/EVIDENCE.md). To contribute or report a bug, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-MIT — xem file `LICENSE`. Nội dung bài viết trong repo là chữ viết gốc phục vụ mục đích giảng dạy; các đường dẫn tới tài liệu chính thức của công cụ chỉ để học viên tra cứu thêm.
+MIT — see the `LICENSE` file. The written content in this repository is original teaching material; links to each tool's official documentation are for learners to look up further.
